@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "data_source": "OFFICIAL_KAGGLE_PETFINDER_AI_FUR_GOOD",
+  "zip_archive_read_in_memory": "F:\\hg-competitions\\petfinder\\data_raw\\petfinder-ai-fur-good.zip",
+  "rows": 9912,
+  "target": "Pawpularity",
+  "target_mean": 38.039,
+  "target_std": 20.591,
+  "cv_folds": 5,
+  "seed": 42,
+  "feature_dimensions": {
+    "metadata_only": 12,
+    "visual_handcrafted": 41,
+    "visual_pca_in_fold": 12,
+    "visual_only_total": 53,
+    "metadata_plus_visual_total": 65
+  },
+  "descriptor_names": [
+    "aspect_ratio",
+    "log_area",
+    "lum_mean",
+    "lum_std",
+    "lum_contrast_p90_p10",
+    "center_border_lum_diff",
+    "hsv_sat_mean",
+    "hsv_sat_std",
+    "hsv_val_mean",
+    "hsv_val_std",
+    "colorfulness",
+    "lap_var",
+    "lap_abs_mean",
+    "center_border_sharp_ratio",
+    "grid3x3_r0_c0_r",
+    "grid3x3_r0_c0_g",
+    "grid3x3_r0_c0_b",
+    "grid3x3_r0_c1_r",
+    "grid3x3_r0_c1_g",
+    "grid3x3_r0_c1_b",
+    "grid3x3_r0_c2_r",
+    "grid3x3_r0_c2_g",
+    "grid3x3_r0_c2_b",
+    "grid3x3_r1_c0_r",
+    "grid3x3_r1_c0_g",
+    "grid3x3_r1_c0_b",
+    "grid3x3_r1_c1_r",
+    "grid3x3_r1_c1_g",
+    "grid3x3_r1_c1_b",
+    "grid3x3_r1_c2_r",
+    "grid3x3_r1_c2_g",
+    "grid3x3_r1_c2_b",
+    "grid3x3_r2_c0_r",
+    "grid3x3_r2_c0_g",
+    "grid3x3_r2_c0_b",
+    "grid3x3_r2_c1_r",
+    "grid3x3_r2_c1_g",
+    "grid3x3_r2_c1_b",
+    "grid3x3_r2_c2_r",
+    "grid3x3_r2_c2_g",
+    "grid3x3_r2_c2_b"
+  ],
+  "cv_comparison": {
+    "metadata_only": {
+      "ridge": {
+        "rmse": 20.5941,
+        "r2": -0.000305
+      },
+      "hist_gradient_boosting": {
+        "rmse": 20.6096,
+        "r2": -0.001817
+      },
+      "lightgbm": {
+        "rmse": 20.6038,
+        "r2": -0.001249
+      }
+    },
+    "visual_only": {
+      "ridge": {
+        "rmse": 20.5599,
+        "r2": 0.003011
+      },
+      "hist_gradient_boosting": {
+        "rmse": 20.5738,
+        "r2": 0.001669
+      },
+      "lightgbm": {
+        "rmse": 20.589,
+        "r2": 0.000193
+      }
+    },
+    "metadata_plus_visual": {
+      "ridge": {
+        "rmse": 20.547,
+        "r2": 0.004262
+      },
+      "hist_gradient_boosting": {
+        "rmse": 20.5595,
+        "r2": 0.003054
+      },
+      "lightgbm": {
+        "rmse": 20.5605,
+        "r2": 0.002952
+      }
+    }
+  },
+  "summary": {
+    "metadata_only_best_rmse": 20.5941,
+    "metadata_only_best_r2": -0.000305,
+    "visual_only_best_rmse": 20.5599,
+    "visual_only_best_r2": 0.003011,
+    "metadata_plus_visual_best_rmse": 20.547,
+    "metadata_plus_visual_best_r2": 0.004262,
+    "rmse_delta_vs_metadata_only": 0.0471,
+    "r2_delta_vs_metadata_only": 0.004567,
+    "materially_lifts_pawpularity": false,
+    "conclusion": "Compact browser-canvas visual descriptors + 12 in-fold PCA components produce a real but modest lift (RMSE 20.5941 -> 20.5470, R^2 -0.000305 -> 0.004262) while fitting easily inside the <1 MB browser bundle; however, explaining subjective photo appeal at competition scale still requires heavy CNN/ViT pixel embeddings (100+ MB), so FurGood AI keeps photo guidance deterministic and transparent."
+  },
+  "browser_budget_impact": {
+    "compact_visual_pca_ridge_json_bytes": 24984,
+    "compact_visual_pca_ridge_json_kb": 24.4,
+    "pca_explained_variance_ratio_sum": 0.82598,
+    "active_bundle_without_visual_bytes": 681690,
+    "active_bundle_with_visual_bytes": 706674,
+    "static_budget_limit_bytes": 1048576,
+    "within_1mb_budget_if_included": true
+  },
+  "runtime_seconds": {
+    "in_memory_image_decode_and_extract": 81.91,
+    "total_study": 87.94
+  }
+}

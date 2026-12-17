@@ -1,0 +1,339 @@
+{
+  "data_source": "OFFICIAL_KAGGLE_PETFINDER_AI_FUR_GOOD",
+  "dataset": {
+    "adoption_csv": "F:\\hg-competitions\\petfinder\\data_raw\\petfinder-adoption-prediction\\train\\train.csv",
+    "adoption_rows": 14993,
+    "unique_rescuers": 5595,
+    "pawpularity": {
+      "present": true,
+      "rows": 9912,
+      "csv_path": "F:\\hg-competitions\\petfinder\\data_raw\\petfinder-pawpularity-score\\train.csv",
+      "mean_pawpularity": 38.039,
+      "std_pawpularity": 20.592,
+      "id_overlap_count": 0
+    }
+  },
+  "n_rows": 14993,
+  "positive_rate": 0.497299,
+  "cv_folds": 5,
+  "feature_counts": {
+    "v1": 18,
+    "v2": 38,
+    "v3_stateless": 91,
+    "v3_fold_fit": 6,
+    "v3_total": 97
+  },
+  "cv_metrics": {
+    "budget_logistic_onnx": {
+      "roc_auc": 0.655345,
+      "pr_auc": 0.632894,
+      "brier_score": 0.232193,
+      "log_loss": 0.657046,
+      "qwk": 0.211693,
+      "qwk_binary": 0.232006
+    },
+    "budget_logistic_v2_onnx": {
+      "roc_auc": 0.679294,
+      "pr_auc": 0.67099,
+      "brier_score": 0.225718,
+      "log_loss": 0.643069,
+      "qwk": 0.285956,
+      "qwk_binary": 0.270126
+    },
+    "budget_mlp_onnx": {
+      "roc_auc": 0.683602,
+      "pr_auc": 0.671262,
+      "brier_score": 0.225299,
+      "log_loss": 0.64318,
+      "qwk": 0.299523,
+      "qwk_binary": 0.270742
+    },
+    "budget_hgb_onnx": {
+      "roc_auc": 0.698079,
+      "pr_auc": 0.691534,
+      "brier_score": 0.220052,
+      "log_loss": 0.63029,
+      "qwk": 0.319324,
+      "qwk_binary": 0.288587
+    },
+    "lightgbm_reference": {
+      "roc_auc": 0.703615,
+      "pr_auc": 0.697639,
+      "brier_score": 0.218353,
+      "log_loss": 0.626293,
+      "qwk": 0.324512,
+      "qwk_binary": 0.296907
+    },
+    "budget_logistic_v3_onnx": {
+      "roc_auc": 0.702934,
+      "pr_auc": 0.69764,
+      "brier_score": 0.218503,
+      "log_loss": 0.626562,
+      "qwk": 0.330401,
+      "qwk_binary": 0.302505
+    },
+    "budget_mlp_v2_onnx": {
+      "roc_auc": 0.70943,
+      "pr_auc": 0.702421,
+      "brier_score": 0.216911,
+      "log_loss": 0.623195,
+      "qwk": 0.331057,
+      "qwk_binary": 0.312017
+    },
+    "budget_hgb_v2_onnx": {
+      "roc_auc": 0.721539,
+      "pr_auc": 0.714534,
+      "brier_score": 0.212841,
+      "log_loss": 0.614057,
+      "qwk": 0.359612,
+      "qwk_binary": 0.323018
+    },
+    "lightgbm_v2_reference": {
+      "roc_auc": 0.723476,
+      "pr_auc": 0.716602,
+      "brier_score": 0.212137,
+      "log_loss": 0.612396,
+      "qwk": 0.36489,
+      "qwk_binary": 0.332503
+    },
+    "heuristic_baseline": {
+      "roc_auc": 0.441488,
+      "pr_auc": 0.474455,
+      "brier_score": 0.259592,
+      "log_loss": 0.712706,
+      "qwk": -0.068153,
+      "qwk_binary": -0.118632
+    },
+    "auc_lift_vs_heuristic": 0.213857
+  },
+  "cv_metrics_grouped_rescuer": {
+    "budget_logistic_onnx": {
+      "roc_auc": 0.654012,
+      "pr_auc": 0.631092,
+      "brier_score": 0.23254,
+      "log_loss": 0.65774,
+      "qwk": 0.211619,
+      "qwk_binary": 0.230342
+    },
+    "budget_logistic_v2_onnx": {
+      "roc_auc": 0.674534,
+      "pr_auc": 0.666135,
+      "brier_score": 0.227309,
+      "log_loss": 0.646966,
+      "qwk": 0.277005,
+      "qwk_binary": 0.261291
+    },
+    "budget_mlp_onnx": {
+      "roc_auc": 0.66967,
+      "pr_auc": 0.660216,
+      "brier_score": 0.230025,
+      "log_loss": 0.654235,
+      "qwk": 0.281315,
+      "qwk_binary": 0.255775
+    },
+    "budget_hgb_onnx": {
+      "roc_auc": 0.680683,
+      "pr_auc": 0.67565,
+      "brier_score": 0.22503,
+      "log_loss": 0.64114,
+      "qwk": 0.289149,
+      "qwk_binary": 0.260111
+    },
+    "lightgbm_reference": {
+      "roc_auc": 0.682067,
+      "pr_auc": 0.675089,
+      "brier_score": 0.224887,
+      "log_loss": 0.641044,
+      "qwk": 0.293165,
+      "qwk_binary": 0.262546
+    },
+    "budget_logistic_v3_onnx": {
+      "roc_auc": 0.6864,
+      "pr_auc": 0.683452,
+      "brier_score": 0.224092,
+      "log_loss": 0.638853,
+      "qwk": 0.327938,
+      "qwk_binary": 0.271894
+    },
+    "budget_mlp_v2_onnx": {
+      "roc_auc": 0.68829,
+      "pr_auc": 0.679065,
+      "brier_score": 0.224067,
+      "log_loss": 0.639248,
+      "qwk": 0.32943,
+      "qwk_binary": 0.269389
+    },
+    "budget_hgb_v2_onnx": {
+      "roc_auc": 0.694113,
+      "pr_auc": 0.688673,
+      "brier_score": 0.221862,
+      "log_loss": 0.634199,
+      "qwk": 0.336721,
+      "qwk_binary": 0.29155
+    },
+    "lightgbm_v2_reference": {
+      "roc_auc": 0.691779,
+      "pr_auc": 0.689053,
+      "brier_score": 0.222549,
+      "log_loss": 0.63559,
+      "qwk": 0.335455,
+      "qwk_binary": 0.280903
+    },
+    "heuristic_baseline": {
+      "roc_auc": 0.441488,
+      "pr_auc": 0.474455,
+      "brier_score": 0.259592,
+      "log_loss": 0.712706,
+      "qwk": -0.068153,
+      "qwk_binary": -0.118632
+    }
+  },
+  "pawpularity_advisor": {
+    "rows": 9912,
+    "ridge_cv_rmse": 20.5941,
+    "ridge_cv_r2": -0.000305,
+    "lgb_cv_rmse": 20.6061,
+    "lgb_cv_r2": -0.001474,
+    "artifact_path": "F:\\hg-competitions\\petfinder\\artifacts_official\\pawpularity_browser.json",
+    "artifact_bytes": 542
+  },
+  "parity": {
+    "onnx_max_abs_diff": 1.043081283569336e-07,
+    "onnx_threshold": 1e-05,
+    "onnx_passed": true,
+    "json_max_abs_diff": 8.937631978955807e-08,
+    "json_threshold": 1e-06,
+    "json_passed": true,
+    "v2_onnx_max_abs_diff": 1.1920928955078125e-07,
+    "v2_json_max_abs_diff": 8.729954947828134e-08,
+    "mlp_onnx_max_abs_diff": 1.4901161193847656e-07,
+    "mlp_json_max_abs_diff": 3.0635438074133603e-06,
+    "hgb_onnx_max_abs_diff": 9.266087519499422e-08,
+    "v3_onnx_max_abs_diff": 1.3070145254978627e-07,
+    "v3_json_max_abs_diff": 5.587676066287628e-08,
+    "mlp_v2_onnx_max_abs_diff": 1.1920928955078125e-07,
+    "mlp_v2_json_max_abs_diff": 3.3369363888757775e-07,
+    "hgb_v2_onnx_max_abs_diff": 1.1050411918844816e-07,
+    "hgb_v2_json_max_abs_diff": 1.752536793464543e-07
+  },
+  "latency": {
+    "onnxruntime_cpu_single_row": {
+      "p50_ms": 0.0304,
+      "p95_ms": 0.0426,
+      "mean_ms": 0.0308
+    },
+    "pure_json_single_row": {
+      "p50_ms": 0.0219,
+      "p95_ms": 0.0363,
+      "mean_ms": 0.0236
+    },
+    "pure_json_v2_single_row": {
+      "p50_ms": 0.0273,
+      "p95_ms": 0.0326,
+      "mean_ms": 0.0279
+    },
+    "pure_json_mlp_single_row": {
+      "p50_ms": 0.1544,
+      "p95_ms": 0.2157,
+      "mean_ms": 0.165
+    },
+    "onnx_v2_single_row": {
+      "p50_ms": 0.0184,
+      "p95_ms": 0.0253,
+      "mean_ms": 0.0213
+    },
+    "onnx_mlp_single_row": {
+      "p50_ms": 0.0437,
+      "p95_ms": 0.0519,
+      "mean_ms": 0.0443
+    },
+    "onnx_hgb_single_row": {
+      "p50_ms": 0.0273,
+      "p95_ms": 0.04,
+      "mean_ms": 0.0322
+    },
+    "onnx_v3_single_row": {
+      "p50_ms": 0.0822,
+      "p95_ms": 0.1173,
+      "mean_ms": 0.0886
+    },
+    "pure_json_v3_single_row": {
+      "p50_ms": 0.1942,
+      "p95_ms": 0.3159,
+      "mean_ms": 0.1965
+    },
+    "onnx_mlp_v2_single_row": {
+      "p50_ms": 0.0503,
+      "p95_ms": 0.0603,
+      "mean_ms": 0.0512
+    },
+    "pure_json_mlp_v2_single_row": {
+      "p50_ms": 0.1862,
+      "p95_ms": 0.4069,
+      "mean_ms": 0.2284
+    },
+    "onnx_hgb_v2_single_row": {
+      "p50_ms": 0.0779,
+      "p95_ms": 0.1063,
+      "mean_ms": 0.0791
+    },
+    "pure_json_hgb_v2_single_row": {
+      "p50_ms": 2.7385,
+      "p95_ms": 3.7752,
+      "mean_ms": 2.4561
+    }
+  },
+  "artifacts": {
+    "model_onnx_path": "F:\\hg-competitions\\petfinder\\artifacts_official\\model.onnx",
+    "model_onnx_bytes": 824,
+    "model_onnx_kb": 0.805,
+    "model_v2_onnx_bytes": 1226,
+    "model_mlp_onnx_bytes": 9043,
+    "model_hgb_onnx_bytes": 268141,
+    "model_v3_onnx_bytes": 14398,
+    "model_mlp_v2_onnx_bytes": 17186,
+    "model_hgb_v2_onnx_bytes": 697019,
+    "model_browser_json_path": "F:\\hg-competitions\\petfinder\\artifacts_official\\model_browser.json",
+    "model_browser_json_bytes": 2093,
+    "model_browser_json_kb": 2.044,
+    "model_v2_browser_json_bytes": 4138,
+    "model_v2_browser_json_kb": 4.041,
+    "model_mlp_browser_json_bytes": 21219,
+    "model_mlp_browser_json_kb": 20.722,
+    "model_v3_browser_json_bytes": 46135,
+    "model_v3_browser_json_kb": 45.054,
+    "model_mlp_v2_browser_json_bytes": 56958,
+    "model_mlp_v2_browser_json_kb": 55.623,
+    "model_hgb_v2_browser_json_bytes": 598576,
+    "model_hgb_v2_browser_json_kb": 584.547,
+    "active_browser_bundle_bytes": 648605,
+    "active_browser_bundle_kb": 633.403,
+    "metrics_report_path": "F:\\hg-competitions\\petfinder\\artifacts_official\\metrics_report.json",
+    "total_artifacts_bytes": 12671,
+    "total_artifacts_kb": 12.374
+  },
+  "budget_deployment_cost": {
+    "hosting_tier": "Cloudflare Pages / GitHub Pages Static Free Tier",
+    "inference_runtime": "Client-side browser JS (zero server CPU/GPU)",
+    "active_users": 1000,
+    "assumptions": {
+      "sessions_per_user_per_month": 4,
+      "inferences_per_session": 10,
+      "total_monthly_inferences_per_1k_users": 40000,
+      "browser_cache_hit_ratio": 0.75,
+      "cold_fetches_per_month": 1000,
+      "static_bundle_bytes": 648605,
+      "within_1mb_static_budget": true,
+      "browser_json_bytes": 598576,
+      "onnx_model_bytes": 697019,
+      "html_demo_bytes": 50029,
+      "server_cpu_calls": 0
+    },
+    "monthly_egress_gb_per_1k_users": 0.60406,
+    "within_static_free_tier": true,
+    "server_compute_cost_usd": 0.0,
+    "egress_cost_usd": 0.0,
+    "cost_per_1000_active_users_usd": 0.0,
+    "formatted_cost_per_1k_users": "$0.00 / 1,000 users"
+  }
+}

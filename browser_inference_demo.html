@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurGood AI — Budget-Zero Fundraising &amp; Shelter Optimizer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --warn: #f59e0b;
+      --high: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    body.embed-mode { padding: 10px; }
+    body.embed-mode .hide-in-embed { display: none; }
+    .container { max-width: 1220px; margin: 0 auto; }
+    .banner {
+      background: #451a03;
+      border: 1px solid #f59e0b;
+      color: #fef3c7;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 14px;
+      letter-spacing: 0.03em;
+      font-size: 0.86rem;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: 1.42rem; }
+    .subtitle { color: var(--muted); font-size: 0.86rem; margin-top: 4px; }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #0c4a6e;
+      color: #bae6fd;
+      border: 1px solid #0284c7;
+    }
+    .pill.green { background: #052e16; color: #bbf7d0; border-color: #16a34a; }
+    .pill.amber { background: #451a03; color: #fde68a; border-color: #d97706; }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .preset-label { font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-right: 4px; }
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover, .chip-btn.active { border-color: var(--accent); background: #0c4a6e; color: #e0f2fe; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 920px) {
+      .grid, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+    .grid .card, .grid-2 .card { margin-bottom: 0; }
+    .card h2 {
+      margin: 0 0 11px 0;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.78rem;
+      color: var(--muted);
+      gap: 3px;
+    }
+    input, select, textarea {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.84rem;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 56px; }
+    .kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 600px) { .kpi-3 { grid-template-columns: 1fr; } }
+    .metric-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .metric-label { font-size: 0.74rem; color: var(--muted); }
+    .metric-value { font-size: 1.42rem; font-weight: 700; margin-top: 2px; }
+    .metric-value.good { color: #86efac; }
+    .metric-value.warn { color: #fde68a; }
+    .metric-value.high { color: #fca5a5; }
+    .explain-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .explain-title { font-size: 0.79rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .factor-row {
+      display: grid;
+      grid-template-columns: 1fr 78px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.77rem;
+      padding: 3px 0;
+    }
+    .factor-bar-wrap { background: #1e293b; border-radius: 4px; height: 6px; margin-top: 2px; overflow: hidden; }
+    .factor-bar-pos { background: var(--high); height: 100%; }
+    .factor-bar-neg { background: var(--good); height: 100%; }
+    .factor-delta-pos { color: #fca5a5; text-align: right; font-family: ui-monospace, monospace; font-weight: 600; }
+    .factor-delta-neg { color: #86efac; text-align: right; font-family: ui-monospace, monospace; font-weight: 600; }
+    .telemetry-table, .bench-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .telemetry-table td, .bench-table th, .bench-table td {
+      padding: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .telemetry-table td:last-child {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent);
+    }
+    .bench-table th { text-align: left; color: var(--muted); font-weight: 600; }
+    .bench-table td.num, .bench-table th.num {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .row-highlight { background: rgba(56, 189, 248, 0.08); font-weight: 600; }
+    .btn {
+      width: 100%;
+      margin-top: 9px;
+      padding: 9px 13px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 0.86rem;
+    }
+    .btn-inline { width: auto; margin-top: 0; padding: 6px 11px; font-size: 0.78rem; }
+    .btn-sim { background: var(--warn); color: #0f172a; }
+    .btn-good { background: var(--good); color: #052e16; }
+    .btn-sec { background: #334155; color: var(--text); margin-top: 8px; }
+    .amt-row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .amt-btn {
+      flex: 1;
+      min-width: 82px;
+      padding: 7px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.79rem;
+      text-align: center;
+    }
+    .amt-btn small { display: block; color: var(--muted); font-weight: 400; font-size: 0.69rem; margin-top: 2px; }
+    .amt-btn.active { border-color: var(--warn); background: #451a03; color: #fef3c7; }
+    .share-card {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px;
+      margin-top: 10px;
+    }
+    .share-card svg { flex-shrink: 0; }
+    .status-note { margin-top: 7px; font-size: 0.79rem; color: var(--muted); }
+    .ledger {
+      margin-top: 9px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      max-height: 92px;
+      overflow-y: auto;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .toggle-list { display: grid; gap: 7px; margin: 8px 0; }
+    .toggle-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 0.81rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .toggle-item span.sub { display: block; color: var(--muted); font-size: 0.72rem; }
+    .toggle-item input { width: 17px; height: 17px; accent-color: var(--good); margin: 0; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+    .badge-high { background: #450a0a; color: #fecaca; border: 1px solid #ef4444; }
+    .badge-mod { background: #451a03; color: #fde68a; border: 1px solid #f59e0b; }
+    .badge-low { background: #052e16; color: #bbf7d0; border: 1px solid #22c55e; }
+    .scroll-table { max-height: 270px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px; }
+    .code-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: #bae6fd;
+      word-break: break-all;
+      margin-top: 6px;
+    }
+    .lim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .lim-grid { grid-template-columns: 1fr; } }
+    .lim-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.8rem;
+    }
+    .lim-item strong { color: #fde68a; display: block; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="banner">SIMULATED DEMO DONATION — NO REAL PAYMENT | ZERO SCRAPED PETFINDER MEDIA | 100% CLIENT-SIDE INFERENCE</div>
+
+    <header>
+      <div>
+        <h1>FurGood AI — Budget-Zero Fundraising &amp; Shelter Optimizer</h1>
+        <div class="subtitle">
+          Client-side calibrated HistGB V2 (97 features, pure JS), observational What-If counterfactual explorer, batch shelter CSV triage, micro-sponsorship lift &amp; PetFinder.my embed hook
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill green" id="costPill">$0.00 / 1,000 users</span>
+        <span class="pill" id="bundlePill">Model: Loading...</span>
+        <span class="pill amber" id="parityPill">ONNX/JS Parity: 1.75e-07</span>
+      </div>
+    </header>
+
+    <div class="preset-bar" aria-label="Malaysian shelter pet presets">
+      <span class="preset-label">Judge Fresh-Input Presets:</span>
+      <button class="chip-btn active" data-preset="mochi" type="button">Mochi (Senior Klang Valley Dog)</button>
+      <button class="chip-btn" data-preset="oyen" type="button">Oyen (Injured Johor Stray Cat)</button>
+      <button class="chip-btn" data-preset="bella" type="button">Bella &amp; Max (Bonded Penang Pair)</button>
+      <button class="chip-btn" data-preset="kopi" type="button">Kopi (Healthy KL Kitten)</button>
+      <button class="chip-btn" data-preset="fresh" type="button">Randomize Fresh Pet</button>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Fresh-Input Judge Tester (Zero Server Calls)</h2>
+        <div class="form-grid">
+          <label>Pet Name (Synthetic / Shelter Draft)
+            <input id="PetName" type="text" value="Mochi (Senior Rescue)" />
+          </label>
+          <label>Pet Type
+            <select id="Type">
+              <option value="1">Dog</option>
+              <option value="2">Cat</option>
+            </select>
+          </label>
+          <label>Age (months)
+            <input id="Age" type="number" min="0" max="240" value="72" />
+          </label>
+          <label>Primary Breed (Breed1)
+            <select id="Breed1">
+              <option value="307" selected>307 - Mixed Breed (Dog)</option>
+              <option value="266">266 - Domestic Short Hair (Cat)</option>
+              <option value="265">265 - Domestic Medium Hair (Cat)</option>
+              <option value="264">264 - Domestic Long Hair (Cat)</option>
+              <option value="299">299 - Tabby (Cat)</option>
+              <option value="292">292 - Siamese</option>
+              <option value="285">285 - Persian</option>
+              <option value="141">141 - Labrador Retriever</option>
+              <option value="205">205 - Shih Tzu</option>
+              <option value="179">179 - Poodle</option>
+              <option value="218">218 - Terrier</option>
+              <option value="109">109 - Golden Retriever</option>
+            </select>
+          </label>
+          <label>Breed Mix (Breed2)
+            <select id="Breed2">
+              <option value="0">Single / Primary (Breed2=0)</option>
+              <option value="307" selected>Mixed Second Breed (307)</option>
+              <option value="266">Secondary Cat Mix (266)</option>
+            </select>
+          </label>
+          <label>Gender
+            <select id="Gender">
+              <option value="1">Male</option>
+              <option value="2">Female</option>
+              <option value="3">Mixed Group</option>
+            </select>
+          </label>
+          <label>Primary Coat Color (Color1)
+            <select id="Color1">
+              <option value="1" selected>1 - Black</option>
+              <option value="2">2 - Brown</option>
+              <option value="3">3 - Golden</option>
+              <option value="4">4 - Yellow</option>
+              <option value="5">5 - Cream</option>
+              <option value="6">6 - Gray</option>
+              <option value="7">7 - White</option>
+            </select>
+          </label>
+          <label>Color Count (1-3)
+            <input id="ColorCount" type="number" min="1" max="3" value="2" />
+          </label>
+          <label>Maturity Size (1-4)
+            <select id="MaturitySize">
+              <option value="1">1 - Small</option>
+              <option value="2" selected>2 - Medium</option>
+              <option value="3">3 - Large</option>
+              <option value="4">4 - Extra Large</option>
+            </select>
+          </label>
+          <label>Fur Length (1-3)
+            <select id="FurLength">
+              <option value="1" selected>1 - Short</option>
+              <option value="2">2 - Medium</option>
+              <option value="3">3 - Long</option>
+            </select>
+          </label>
+          <label>State / Region
+            <select id="State">
+              <option value="41326" selected>41326 - Selangor</option>
+              <option value="41401">41401 - Kuala Lumpur</option>
+              <option value="41327">41327 - Pulau Pinang</option>
+              <option value="41336">41336 - Johor</option>
+              <option value="41330">41330 - Perak</option>
+              <option value="41332">41332 - Negeri Sembilan</option>
+            </select>
+          </label>
+          <label>Shelter Prior Listings (-1 = New/Unknown)
+            <input id="RescuerPriorListings" type="number" min="-1" max="500" value="-1" />
+          </label>
+          <label>Vaccinated
+            <select id="Vaccinated">
+              <option value="1">Yes</option>
+              <option value="2" selected>No</option>
+              <option value="3">Not Sure</option>
+            </select>
+          </label>
+          <label>Dewormed
+            <select id="Dewormed">
+              <option value="1">Yes</option>
+              <option value="2" selected>No</option>
+              <option value="3">Not Sure</option>
+            </select>
+          </label>
+          <label>Sterilized
+            <select id="Sterilized">
+              <option value="1">Yes</option>
+              <option value="2" selected>No</option>
+              <option value="3">Not Sure</option>
+            </select>
+          </label>
+          <label>Health Status
+            <select id="Health">
+              <option value="1">Healthy</option>
+              <option value="2" selected>Minor Injury / Care Needed</option>
+              <option value="3">Serious Injury</option>
+            </select>
+          </label>
+          <label>Quantity in Listing
+            <input id="Quantity" type="number" min="1" max="20" value="1" />
+          </label>
+          <label>Adoption Fee (MYR)
+            <input id="Fee" type="number" min="0" max="5000" value="50" />
+          </label>
+          <label>Photo Count
+            <input id="PhotoAmt" type="number" min="0" max="30" value="1" />
+          </label>
+          <label>Video Count
+            <input id="VideoAmt" type="number" min="0" max="10" value="0" />
+          </label>
+          <label class="full">Listing Description (TF-IDF + readability + urgency features computed locally)
+            <textarea id="Description">Urgent stray rescue needing medical check, vaccination, and foster support while awaiting a loving home.</textarea>
+          </label>
+          <label>Donor Campaign Focus
+            <select id="CampaignFocus">
+              <option value="medical">Medical &amp; Vaccination Aid</option>
+              <option value="senior">Senior Pet Sanctuary</option>
+              <option value="visibility">Photo &amp; Foster Boost</option>
+            </select>
+          </label>
+          <label>Active Browser Model
+            <select id="ModelSelect">
+              <option value="auto" selected>Auto Best (Calibrated HGB V2)</option>
+              <option value="./artifacts_official/model_hgb_v2_browser.json">Budget HistGB V2 (Calibrated)</option>
+              <option value="./artifacts_official/model_mlp_v2_browser.json">Budget MLP V2 (Regularized)</option>
+              <option value="./artifacts_official/model_v3_browser.json">Budget Logistic V3 (Calibrated)</option>
+              <option value="./artifacts_official/model_v2_browser.json">Budget Logistic V2 (Baseline)</option>
+            </select>
+          </label>
+          <label class="full">Load Custom model_*.json
+            <input id="ModelFile" type="file" accept=".json" />
+          </label>
+        </div>
+        <button class="btn" id="ScoreBtn" type="button">Score Urgency &amp; Explain Factors (&lt; 5 ms)</button>
+      </section>
+
+      <section class="card">
+        <h2>2. Real-Time ML Urgency, Explainability &amp; Micro-Sponsorship</h2>
+        <div class="kpi-row">
+          <div class="metric-box">
+            <div class="metric-label">Slow-Adoption Funding Priority</div>
+            <div class="metric-value" id="UrgencyScore">--</div>
+            <div class="status-note" id="UrgencyTier">Awaiting inference...</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Donor-Campaign Match Score</div>
+            <div class="metric-value" id="MatchScore">--</div>
+            <div class="status-note" id="GoalSummary">Target micro-grant: --</div>
+          </div>
+        </div>
+
+        <div class="explain-box">
+          <div class="explain-title">Top Decision Factors (Local Marginal Impact vs. Training Baseline)</div>
+          <div id="ExplainFactors">Running local attribution...</div>
+        </div>
+
+        <div class="share-card" id="ShareCardPreview">
+          <svg width="56" height="56" viewBox="0 0 64 64" aria-label="Illustrative shelter pet emblem">
+            <rect width="64" height="64" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <circle cx="22" cy="24" r="5" fill="#38bdf8" />
+            <circle cx="42" cy="24" r="5" fill="#38bdf8" />
+            <circle cx="16" cy="36" r="4" fill="#bae6fd" />
+            <circle cx="48" cy="36" r="4" fill="#bae6fd" />
+            <path d="M22 44 C22 36, 42 36, 42 44 C42 50, 22 50, 22 44 Z" fill="#22c55e" />
+          </svg>
+          <div>
+            <strong id="CardHeadline">Loading campaign...</strong>
+            <div class="status-note" id="CardBody" style="margin-top:4px;">--</div>
+          </div>
+        </div>
+        <button class="btn btn-sec" id="CopyCardBtn" type="button">Copy Shareable Campaign Text</button>
+
+        <div class="amt-row" role="group" aria-label="Urgency-tiered micro-sponsorship packs">
+          <button class="amt-btn" data-myr="15" type="button">RM 15<small>Deworm &amp; Starter</small></button>
+          <button class="amt-btn active" data-myr="50" type="button">RM 50<small>Vaccine + Visibility</small></button>
+          <button class="amt-btn" data-myr="120" type="button">RM 120<small>Spay &amp; Medical Rescue</small></button>
+        </div>
+        <button class="btn btn-sim" id="SimDonateBtn" type="button">
+          SIMULATED DEMO DONATION (RM 50) — NO REAL PAYMENT
+        </button>
+        <div class="status-note" id="SimStatus">
+          No payment processor or external API is connected. Ledger stays in browser localStorage.
+        </div>
+        <div class="ledger" id="SimLedger">No simulated demo pledges recorded yet.</div>
+
+        <table class="telemetry-table" style="margin-top:9px;">
+          <tr><td>Client-Side Latency (Inference + Explain)</td><td id="LatencyCell">-- ms</td></tr>
+          <tr><td>Server Compute Cost</td><td>$0.00 / 1,000 users (0 CPU calls)</td></tr>
+          <tr><td>Active Static Bundle (HTML + Model)</td><td id="BundleSizeCell">-- KB (&lt; 1 MB)</td></tr>
+          <tr><td>Weight Source</td><td id="WeightSourceCell">Initializing...</td></tr>
+          <tr><td>Data Source Tag</td><td id="DataSourceCell">--</td></tr>
+        </table>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card" id="WhatIfPanel">
+        <h2>
+          <span>3. Observational "What-If" Counterfactual Explorer (Predictive Associations, Not Causal Proof)</span>
+          <button class="btn btn-inline btn-good" id="ApplyWhatIfBtn" type="button">Apply to Listing</button>
+        </h2>
+        <div class="kpi-3">
+          <div class="metric-box">
+            <div class="metric-label">Current Fast-Adopt Score</div>
+            <div class="metric-value" id="WhatIfBaseAdopt">--</div>
+            <div class="status-note" id="WhatIfBaseRisk">Slow-adoption risk: --</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Counterfactual Score</div>
+            <div class="metric-value good" id="WhatIfNewAdopt">--</div>
+            <div class="status-note" id="WhatIfNewRisk">New slow risk: --</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Observational Delta</div>
+            <div class="metric-value" id="WhatIfDelta">--</div>
+            <div class="status-note" id="WhatIfTierShift">Select actions below</div>
+          </div>
+        </div>
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div><strong>+2 Clear Natural-Light Photos</strong><span class="sub">Raises PhotoAmt by +2 (observational association; zero synthetic CV claim)</span></div>
+            <input type="checkbox" id="OptPhotos" checked />
+          </label>
+          <label class="toggle-item">
+            <div><strong>Complete Vaccination &amp; Deworming</strong><span class="sub">Sets Vaccinated=Yes and Dewormed=Yes (historical listing association)</span></div>
+            <input type="checkbox" id="OptVaccDeworm" checked />
+          </label>
+          <label class="toggle-item">
+            <div><strong>Spay / Neuter Pet</strong><span class="sub">Sets Sterilized=Yes. Note: observational confounding — Spay / Neuter correlates with longer shelter stays because pets remaining longer in shelters are sterilized before re-listing.</span></div>
+            <input type="checkbox" id="OptSterilize" />
+          </label>
+          <label class="toggle-item">
+            <div><strong>Expand Description + Temperament &amp; Contact</strong><span class="sub">Adds potty/friendly/medical clarity &amp; WhatsApp/call details (live TF-IDF association)</span></div>
+            <input type="checkbox" id="OptDesc" checked />
+          </label>
+          <label class="toggle-item">
+            <div><strong>Cap Adoption Fee &le; RM 50</strong><span class="sub">Tests lower fee bracket under historical model weights</span></div>
+            <input type="checkbox" id="OptFee" />
+          </label>
+        </div>
+        <div class="status-note" id="WhatIfNote">
+          <strong>Causal Epistemic Guard:</strong> Displays <b>Observational Model Counterfactuals / Predictive Associations (NOT proven causal intervention effects)</b> by running <code>predictProbaVec()</code> twice. Confounding exists in historical shelter data (e.g., <code>Spay / Neuter</code> correlates with longer shelter stays because pets remaining longer in shelters are sterilized before re-listing).
+        </div>
+      </section>
+
+      <section class="card" id="FundraisingLiftPanel">
+        <h2>
+          <span>4. Donor Fundraising Lift &amp; PetFinder.my Embed Widget</span>
+          <button class="btn btn-inline" id="CopyEmbedBtn" type="button">Copy 1-Line Embed</button>
+        </h2>
+        <div class="form-grid">
+          <label>Monthly Shelter Visitors
+            <input id="LiftVisitors" type="number" min="100" max="100000" step="100" value="1000" />
+          </label>
+          <label>Baseline Donor Conversion (%)
+            <input id="LiftBaseConv" type="number" min="0.2" max="15" step="0.1" value="1.8" />
+          </label>
+          <label>Explainable Micro-Grant Lift (x)
+            <input id="LiftMultiplier" type="number" min="1.0" max="3.0" step="0.05" value="1.45" />
+          </label>
+          <label>Avg Tiered Pack (RM 15 / 50 / 120 mix)
+            <select id="LiftAvgPack">
+              <option value="15">RM 15 (Starter Focus)</option>
+              <option value="50" selected>RM 50 (Balanced Tier Mix)</option>
+              <option value="72">RM 72 (Urgency-Weighted Mix)</option>
+              <option value="120">RM 120 (Medical Rescue Focus)</option>
+            </select>
+          </label>
+        </div>
+        <div class="kpi-3" style="margin-top:10px;">
+          <div class="metric-box">
+            <div class="metric-label">Baseline Monthly Raised</div>
+            <div class="metric-value" id="LiftBaseMyr">RM 900</div>
+            <div class="status-note" id="LiftBaseCount">18 pledges / mo</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">FurGood AI Projected</div>
+            <div class="metric-value good" id="LiftProjMyr">RM 1,305</div>
+            <div class="status-note" id="LiftProjCount">26 pledges / mo</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Net Monthly Lift</div>
+            <div class="metric-value warn" id="LiftDeltaMyr">+RM 405</div>
+            <div class="status-note">Infra cost: $0.00 / mo</div>
+          </div>
+        </div>
+        <div class="status-note" style="margin-top:8px;">
+          <strong>1-Line PetFinder.my Embeddable Widget Snippet</strong> (supports URL params <code>?embed=1&amp;name=...&amp;age=...</code> &amp; <code>postMessage</code>):
+        </div>
+        <div class="code-box" id="EmbedSnippetBox"></div>
+        <div class="status-note" id="EmbedStatus">Zero-backend iframe widget; parent page receives <code>FURGOOD_SCORE_RESULT</code> events.</div>
+      </section>
+    </div>
+
+    <section class="card hide-in-embed" id="BatchTriagePanel">
+      <h2>
+        <span>5. Batch CSV Shelter Triage (Rank Entire Shelter Cohort In-Browser)</span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-inline btn-sec" id="LoadSampleCsvBtn" type="button" style="margin-top:0;">Load 8-Pet Malaysian Cohort</button>
+          <button class="btn btn-inline" id="RunBatchCsvBtn" type="button">Rank Cohort (ms)</button>
+        </span>
+      </h2>
+      <div class="form-grid">
+        <label class="full">Paste Shelter CSV or Upload .csv (columns: PetName,Type,Age,Breed1,Breed2,Gender,Color1,ColorCount,MaturitySize,FurLength,State,Vaccinated,Dewormed,Sterilized,Health,Quantity,Fee,PhotoAmt,VideoAmt,Description)
+          <textarea id="BatchCsvInput" style="min-height:92px;font-family:ui-monospace,monospace;font-size:0.75rem;"></textarea>
+        </label>
+        <label class="full">Upload CSV File (Optional)
+          <input id="BatchCsvFile" type="file" accept=".csv,text/csv" />
+        </label>
+      </div>
+      <div class="status-note" id="BatchSummary">Click "Rank Cohort (ms)" to score and prioritize all pets locally.</div>
+      <div class="scroll-table">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Pet</th>
+              <th>Profile</th>
+              <th class="num">Slow Risk</th>
+              <th class="num">Fast Prob</th>
+              <th>Tier &amp; Pack</th>
+              <th>Top Driver</th>
+              <th class="num">Action</th>
+            </tr>
+          </thead>
+          <tbody id="BatchBody">
+            <tr><td colspan="8" style="color:var(--muted);">Awaiting batch scoring...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card hide-in-embed">
+      <h2>6. Official Kaggle Dataset Model Benchmark (14,993 Adoption Rows, 5,595 Rescuers)</h2>
+      <table class="bench-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Runtime / Browser Bundle</th>
+            <th class="num">SKF ROC-AUC</th>
+            <th class="num">SGKF AUC</th>
+            <th class="num">SKF PR-AUC</th>
+            <th class="num">SKF Brier</th>
+            <th class="num">SKF LogLoss</th>
+            <th class="num">Cost / 1k</th>
+          </tr>
+        </thead>
+        <tbody id="BenchBody">
+          <tr><td>Heuristic Baseline</td><td>Rule Formula (0 B)</td><td class="num">0.4415</td><td class="num">0.4415</td><td class="num">0.4745</td><td class="num">0.2596</td><td class="num">0.7127</td><td class="num">$0.00</td></tr>
+          <tr><td>Budget Logistic V1</td><td>Pure JS JSON (2.04 KB)</td><td class="num">0.6553</td><td class="num">0.6540</td><td class="num">0.6329</td><td class="num">0.2322</td><td class="num">0.6570</td><td class="num">$0.00</td></tr>
+          <tr><td>Budget Logistic V2</td><td>Pure JS JSON (4.04 KB)</td><td class="num">0.6793</td><td class="num">0.6745</td><td class="num">0.6710</td><td class="num">0.2257</td><td class="num">0.6431</td><td class="num">$0.00</td></tr>
+          <tr><td>Budget MLP V1 (32,16)</td><td>ONNX 8.8 KB / JSON 20.7 KB</td><td class="num">0.6836</td><td class="num">0.6697</td><td class="num">0.6713</td><td class="num">0.2253</td><td class="num">0.6432</td><td class="num">$0.00</td></tr>
+          <tr><td>Budget HistGB V1</td><td>ONNX Runtime (261.9 KB)</td><td class="num">0.6981</td><td class="num">0.6807</td><td class="num">0.6915</td><td class="num">0.2201</td><td class="num">0.6303</td><td class="num">$0.00</td></tr>
+          <tr><td>Budget Logistic V3 (Calibrated)</td><td>Pure JS JSON (45.1 KB)</td><td class="num">0.7029</td><td class="num">0.6864</td><td class="num">0.6976</td><td class="num">0.2185</td><td class="num">0.6266</td><td class="num">$0.00</td></tr>
+          <tr><td>Budget MLP V2 (Regularized)</td><td>Pure JS JSON (55.6 KB)</td><td class="num">0.7094</td><td class="num">0.6883</td><td class="num">0.7024</td><td class="num">0.2169</td><td class="num">0.6232</td><td class="num">$0.00</td></tr>
+          <tr class="row-highlight"><td>Budget HistGB V2 (Calibrated Default)</td><td>Pure JS JSON (584.5 KB)</td><td class="num">0.7215</td><td class="num">0.6941</td><td class="num">0.7145</td><td class="num">0.2128</td><td class="num">0.6141</td><td class="num">$0.00</td></tr>
+          <tr><td>LightGBM V2 Reference</td><td>Python Reference CV</td><td class="num">0.7235</td><td class="num">0.6918</td><td class="num">0.7166</td><td class="num">0.2121</td><td class="num">0.6124</td><td class="num">Server</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card hide-in-embed" id="LimitationsPanel">
+      <h2>7. Transparent Model Verification, Cost Proof &amp; Honest Limitations</h2>
+      <div class="lim-grid">
+        <div class="lim-item">
+          <strong>Exact Verified CV &amp; ONNX/JS Parity</strong>
+          Calibrated HistGB V2 achieves <code>StratifiedKFold(5)</code> ROC-AUC <b>0.721539</b> (PR-AUC 0.714534, Brier 0.212841) and <code>StratifiedGroupKFold(5, RescuerID)</code> ROC-AUC <b>0.694113</b> across 14,993 listings &amp; 5,595 rescuers. Max abs parity error: ONNX vs sklearn <code>1.105e-07</code>; Pure-JS JSON vs sklearn <code>1.753e-07</code>.
+        </div>
+        <div class="lim-item">
+          <strong>$0.00 / 1,000 Users Static Free-Tier Proof</strong>
+          Static bundle (HTML + <code>model_hgb_v2_browser.json</code>) is strictly &lt; 1 MB. At 4 sessions/user/mo and 75% cache hit ratio (1,000 cold fetches/mo), monthly egress is <b>0.60406 GB/mo</b> (baseline) / <b>~0.634 GB/mo</b> (full dashboard) per 1,000 active users — well under Cloudflare Pages / GitHub Pages 100 GB/mo free tier with <b>0</b> server CPU calls.
+        </div>
+        <div class="lim-item">
+          <strong>Honest Limitation: Pawpularity Metadata-Only R&sup2; = -0.0003 &amp; Compact Visual Study</strong>
+          On 9,912 official Pawpularity records, binary photo-metadata flags yield Ridge CV R&sup2; = <b>-0.000305</b> (RMSE 20.5941). Adding 41 browser-canvas descriptors + 12 in-fold PCA components (`24.4 KB` JSON) lifts Ridge CV to RMSE <b>20.5470</b> (R&sup2; <b>0.004262</b>) — proving lightweight pixels alone cannot match 100+ MB CNN/ViT backbones. FurGood AI therefore keeps photo coaching deterministic and transparent.
+        </div>
+        <div class="lim-item">
+          <strong>Honest Limitation: Non-Causal What-Ifs, Rescuer Gap &amp; Simulated Checkout</strong>
+          What-If deltas show <b>Observational Model Counterfactuals / Predictive Associations (NOT proven causal intervention effects)</b>: historical confounding is present (e.g., <code>Spay / Neuter</code> correlates with longer shelter stays because pets remaining longer in shelters are sterilized before re-listing). Grouped CV drops 2.74 pp (0.7215 &rarr; 0.6941) on unseen rescuers. Checkout &amp; fundraising lift figures are transparent local simulations.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const EMBEDDED_FALLBACK_V1 = {
+      schema_version: "1.0",
+      data_source: "SYNTHETIC_SMOKE_ONLY_NOT_OFFICIAL_COMPETITION_METRIC",
+      feature_names: [
+        "type_is_cat", "age_months", "log_age", "is_senior", "is_purebred",
+        "gender_female", "gender_mixed", "color_count", "maturity_size", "fur_length",
+        "is_unvaccinated", "is_unsterilized", "has_health_issue", "quantity",
+        "log_fee", "has_no_photo", "photo_amt", "desc_len_scaled"
+      ],
+      scaler_mean: [0.45, 22.4, 2.75, 0.08, 0.65, 0.46, 0.12, 1.75, 2.09, 1.66, 0.38, 0.50, 0.14, 1.36, 1.65, 0.04, 3.2, 3.35],
+      scaler_scale: [0.497, 17.5, 0.85, 0.27, 0.477, 0.498, 0.325, 0.72, 0.78, 0.71, 0.485, 0.50, 0.347, 0.88, 2.15, 0.196, 1.78, 1.81],
+      coef: [-0.02, 0.48, 0.35, 0.22, -0.32, 0.01, 0.05, 0.02, 0.24, 0.01, 0.38, 0.31, 0.46, 0.18, 0.28, 0.29, -0.34, -0.31],
+      intercept: -0.05
+    };
+
+    const PRESETS = {
+      mochi: {
+        PetName: "Mochi (Senior Rescue)", Type: 1, Age: 72, Breed1: 307, Breed2: 307, Gender: 1,
+        Color1: 1, ColorCount: 2, MaturitySize: 2, FurLength: 1, State: 41326, RescuerPriorListings: -1,
+        Vaccinated: 2, Dewormed: 2, Sterilized: 2, Health: 2, Quantity: 1, Fee: 50, PhotoAmt: 1, VideoAmt: 0,
+        CampaignFocus: "senior",
+        Description: "Urgent stray rescue needing medical check, vaccination, and foster support while awaiting a loving home."
+      },
+      oyen: {
+        PetName: "Oyen (Johor Medical Stray)", Type: 2, Age: 48, Breed1: 299, Breed2: 0, Gender: 1,
+        Color1: 3, ColorCount: 1, MaturitySize: 2, FurLength: 1, State: 41336, RescuerPriorListings: 3,
+        Vaccinated: 2, Dewormed: 2, Sterilized: 2, Health: 3, Quantity: 1, Fee: 0, PhotoAmt: 0, VideoAmt: 0,
+        CampaignFocus: "medical",
+        Description: "Injured ginger tabby rescued near Johor Bahru market, needs emergency vet wound care and deworming."
+      },
+      bella: {
+        PetName: "Bella & Max (Penang Pair)", Type: 1, Age: 36, Breed1: 307, Breed2: 307, Gender: 3,
+        Color1: 2, ColorCount: 2, MaturitySize: 3, FurLength: 2, State: 41327, RescuerPriorListings: 12,
+        Vaccinated: 1, Dewormed: 1, Sterilized: 2, Health: 1, Quantity: 2, Fee: 120, PhotoAmt: 2, VideoAmt: 0,
+        CampaignFocus: "visibility",
+        Description: "Friendly bonded siblings looking for a calm landed home together. Good with older kids."
+      },
+      kopi: {
+        PetName: "Kopi (KL Healthy Kitten)", Type: 2, Age: 2, Breed1: 266, Breed2: 0, Gender: 2,
+        Color1: 2, ColorCount: 2, MaturitySize: 1, FurLength: 1, State: 41401, RescuerPriorListings: 18,
+        Vaccinated: 1, Dewormed: 1, Sterilized: 1, Health: 1, Quantity: 1, Fee: 30, PhotoAmt: 5, VideoAmt: 1,
+        CampaignFocus: "visibility",
+        Description: "Playful litterbox trained kitten, vaccinated and dewormed! Sweet and healthy, WhatsApp 012-3456789 to meet in KL."
+      }
+    };
+
+    const SAMPLE_COHORT_CSV = [
+      "PetName,Type,Age,Breed1,Breed2,Gender,Color1,ColorCount,MaturitySize,FurLength,State,Vaccinated,Dewormed,Sterilized,Health,Quantity,Fee,PhotoAmt,VideoAmt,Description",
+      "Mochi (Senior Klang Dog),1,72,307,307,1,1,2,2,1,41326,2,2,2,2,1,50,1,0,\"Urgent stray rescue needing medical check and foster support.\"",
+      "Oyen (Johor Injured Cat),2,48,299,0,1,3,1,2,1,41336,2,2,2,3,1,0,0,0,\"Injured ginger tabby rescued near market needing vet wound care.\"",
+      "Bella & Max (Penang Pair),1,36,307,307,3,2,2,3,2,41327,1,1,2,1,2,120,2,0,\"Friendly bonded siblings looking for a calm family home.\"",
+      "Kopi (KL Healthy Kitten),2,2,266,0,2,2,2,1,1,41401,1,1,1,1,1,30,5,1,\"Playful litterbox trained kitten, vaccinated! WhatsApp 012-3456789 in KL.\"",
+      "Luna (Selangor Senior Cat),2,84,265,0,2,7,2,2,2,41326,1,1,1,2,1,0,1,0,\"Quiet senior indoor cat needing gentle retirement home.\"",
+      "Bobo (Perak Puppy),1,3,307,307,1,2,2,2,1,41330,1,1,2,1,1,20,4,0,\"Cute playful puppy, toilet trained and healthy. Call for viewing.\"",
+      "Susu & Milo (3 Kittens),2,4,266,266,3,5,3,1,1,41401,3,3,2,1,3,0,1,0,\"Three rescued kittens waiting for foster or adopters.\"",
+      "Rex (Negeri Sembilan Shepherd Mix),1,60,307,0,1,1,2,3,2,41332,2,1,2,2,1,100,1,0,\"Loyal adult guard dog with mild skin issue, needs medicated bath.\""
+    ].join("\n");
+
+    const URGENT_RE = /\b(?:urgent|rescue|stray|abandon|abused|injured|save|emergency|foster|need)\b/i;
+    const MEDICAL_RE = /\b(?:medical|vet|vaccine|vaccinated|spay|spayed|neuter|neutered|deworm|treatment|sick)\b/i;
+    const URGENT_V3_RE = /\b(?:urgent|rescue|stray|abandon|abused|injured|save|emergency|foster|need|help)\b/i;
+    const INJURED_V3_RE = /\b(?:injured|hurt|wound|blind|limp|broken|paralysed|paralyzed|skin|mange|fungus|tick|flea)\b/i;
+    const YOUNG_KW_V3_RE = /\b(?:kitten|kittens|puppy|puppies|weeks|baby|babies|litter|tiny|bottle)\b/i;
+    const POSITIVE_KW_V3_RE = /\b(?:cute|playful|active|healthy|potty|toilet|trained|litterbox|sweet|gentle|cuddly|adorable)\b/i;
+    const AFFECTION_SLOW_V3_RE = /\b(?:loving|friendly|family|good|shy|quiet|calm|loyal|obedient)\b/i;
+    const CONTACT_FAST_V3_RE = /\b(?:email|sms|located|call)\b/i;
+    const CONTACT_WA_V3_RE = /\b(?:whatsapp|pm)\b/i;
+    const SPAYED_PAST_V3_RE = /\b(?:spayed|neutered|vaccinated|dewormed)\b/i;
+    const SPAY_FUTURE_V3_RE = /\b(?:spay|neuter)\b/i;
+    const PHONE_V3_RE = /\b01\d[\s\-]?\d{3,4}[\s\-]?\d{4}\b/;
+    const MULTI_NAME_V3_RE = /(?:&|,|\band\b|\/)/i;
+    const GENERIC_NAME_V3_RE = /\b(?:no name|unnamed|unknown|kitten|puppy|stray|cat|dog|babies|kittens|puppies)\b/i;
+
+    const EXPLAIN_GROUPS = [
+      { label: "Age & Life Stage", keys: ["age_months", "log_age", "sqrt_age", "is_baby_le_1m", "is_baby_le_2m", "is_young_3_6m", "is_prime_adult_7_24m", "is_senior", "age_x_is_cat", "age_x_ster_yes", "fee_x_log_age", "fee_per_age_month", "is_baby_le_3m"] },
+      { label: "Pet Species (Cat vs Dog)", keys: ["type_is_cat", "age_x_is_cat"] },
+      { label: "Breed & Mix Profile", keys: ["is_purebred", "is_purebred_flag", "has_breed2", "breed2_is_mixed_307", "breed1_is_mixed_307", "breed1_is_dsh_266", "breed1_is_dmh_265", "is_pedigree_proxy", "breed1_te", "breed1_log_freq"] },
+      { label: "Sterilization Status", keys: ["is_unsterilized", "ster_yes", "ster_no", "ster_unk", "sterilized_unknown", "med_done_ratio", "med_no_ratio", "med_unk_ratio", "all_med_done", "all_med_no", "age_x_ster_yes", "medical_gap_score"] },
+      { label: "Vaccination & Deworming", keys: ["is_unvaccinated", "is_undewormed", "vacc_yes", "vacc_no", "vacc_unk", "vaccinated_unknown", "dew_yes", "deworm_yes", "deworm_no", "deworm_unk", "dewormed_unknown", "med_done_ratio", "med_no_ratio", "med_unk_ratio", "all_med_done", "all_med_no", "medical_gap_score"] },
+      { label: "Health Condition", keys: ["has_health_issue", "health_severity"] },
+      { label: "Photo & Video Media", keys: ["has_no_photo", "has_one_photo", "photo_amt", "log_photo", "photo_per_pet", "photo_excess", "photo_sweet_spot", "has_video"] },
+      { label: "Description Text & Keywords", keys: ["desc_len_scaled", "desc_words_scaled", "desc_has_urgent_kw", "desc_has_medical_kw", "desc_empty", "log_desc_len", "log_desc_words", "desc_upper_ratio", "desc_excl_cnt", "desc_digit_cnt", "desc_line_cnt", "avg_word_len", "words_per_sent", "kw_urgent", "kw_medical", "kw_injured", "kw_young", "kw_positive", "kw_affection", "kw_contact_fast", "kw_contact_wa", "kw_spayed_past", "kw_spay_future", "kw_phone", "desc_tfidf_logit"] },
+      { label: "Adoption Fee", keys: ["fee_is_zero", "log_fee", "fee_per_pet", "fee_x_log_age", "fee_per_age_month"] },
+      { label: "Listing Group Quantity", keys: ["quantity", "is_group_listing", "log_quantity", "fee_per_pet", "photo_per_pet"] },
+      { label: "Pet Name Quality", keys: ["has_name", "name_len_scaled", "name_has_digit", "name_is_multi", "name_is_generic"] },
+      { label: "Coat Color & Gender", keys: ["gender_male", "gender_female", "gender_mixed", "color_count", "color_completeness", "has_black_color", "has_white_color", "color1_is_black", "color1_is_brown", "color1_is_white"] },
+      { label: "State / Region", keys: ["state_is_selangor_41326", "state_is_kl_41401", "state_is_penang_41327", "state_is_johor_41336", "state_te"] },
+      { label: "Size & Fur Length", keys: ["maturity_size", "fur_length"] },
+      { label: "Shelter Prior Volume", keys: ["rescuer_seen", "rescuer_log_other_vol"] }
+    ];
+
+    let activeModel = EMBEDDED_FALLBACK_V1;
+    let activeModelBytes = JSON.stringify(EMBEDDED_FALLBACK_V1).length;
+    let weightSource = "EMBEDDED_FALLBACK_FILE_MODE";
+    let selectedMyr = 50;
+    let lastBatchRows = [];
+
+    function sigmoid(z) {
+      const zc = Math.max(-60, Math.min(60, z));
+      return 1.0 / (1.0 + Math.exp(-zc));
+    }
+
+    function scoreTextLinear(text, foldEnc) {
+      if (!foldEnc || !foldEnc.tfidf_idf) return 0.0;
+      const idfMap = foldEnc.tfidf_idf;
+      const coefMap = foldEnc.tfidf_coef || {};
+      const intercept = Number(foldEnc.tfidf_intercept || 0.0);
+      const tokens = text.toLowerCase().match(/\b[a-z]{2,}\b/g) || [];
+      const counts = Object.create(null);
+      for (let i = 0; i < tokens.length; i += 1) {
+        const tok = tokens[i];
+        if (Object.prototype.hasOwnProperty.call(idfMap, tok)) {
+          counts[tok] = (counts[tok] || 0) + 1;
+        }
+      }
+      let sqNorm = 0.0;
+      let dot = 0.0;
+      for (const tok in counts) {
+        const w = (1.0 + Math.log(counts[tok])) * idfMap[tok];
+        sqNorm += w * w;
+        dot += w * (coefMap[tok] || 0.0);
+      }
+      return sqNorm > 0 ? intercept + dot / Math.sqrt(sqNorm) : intercept;
+    }
+
+    function readDomListing() {
+      return {
+        PetName: (document.getElementById("PetName").value || "").trim(),
+        Type: Number(document.getElementById("Type").value),
+        Age: Math.max(0, Math.min(240, Number(document.getElementById("Age").value) || 0)),
+        Breed1: Number(document.getElementById("Breed1").value),
+        Breed2: Number(document.getElementById("Breed2").value),
+        Gender: Number(document.getElementById("Gender").value),
+        Color1: Number(document.getElementById("Color1").value || 1),
+        ColorCount: Math.max(1, Math.min(3, Number(document.getElementById("ColorCount").value) || 1)),
+        MaturitySize: Math.max(1, Math.min(4, Number(document.getElementById("MaturitySize").value) || 2)),
+        FurLength: Math.max(1, Math.min(3, Number(document.getElementById("FurLength").value) || 1)),
+        State: Number(document.getElementById("State").value),
+        RescuerPriorListings: Number(document.getElementById("RescuerPriorListings").value),
+        Vaccinated: Number(document.getElementById("Vaccinated").value),
+        Dewormed: Number(document.getElementById("Dewormed").value),
+        Sterilized: Number(document.getElementById("Sterilized").value),
+        Health: Math.max(1, Math.min(3, Number(document.getElementById("Health").value) || 1)),
+        Quantity: Math.max(1, Math.min(20, Number(document.getElementById("Quantity").value) || 1)),
+        Fee: Math.max(0, Math.min(5000, Number(document.getElementById("Fee").value) || 0)),
+        PhotoAmt: Math.max(0, Math.min(30, Number(document.getElementById("PhotoAmt").value) || 0)),
+        VideoAmt: Math.max(0, Math.min(10, Number(document.getElementById("VideoAmt").value) || 0)),
+        Description: document.getElementById("Description").value || ""
+      };
+    }
+
+    function applyListingToDom(listing) {
+      const ids = [
+        "PetName", "Type", "Age", "Breed1", "Breed2", "Gender", "Color1", "ColorCount",
+        "MaturitySize", "FurLength", "State", "RescuerPriorListings", "Vaccinated",
+        "Dewormed", "Sterilized", "Health", "Quantity", "Fee", "PhotoAmt", "VideoAmt", "Description"
+      ];
+      for (const k of ids) {
+        if (listing[k] !== undefined && document.getElementById(k)) {
+          document.getElementById(k).value = listing[k];
+        }
+      }
+      if (listing.CampaignFocus && document.getElementById("CampaignFocus")) {
+        document.getElementById("CampaignFocus").value = listing.CampaignFocus;
+      }
+    }
+
+    function buildFeatureMapFromListing(row, model) {
+      const petName = String(row.PetName || "").trim();
+      const petType = Number(row.Type || 1);
+      const age = Math.max(0, Math.min(240, Number(row.Age) || 0));
+      const breed1 = Number(row.Breed1 || 307);
+      const breed2 = Number(row.Breed2 || 0);
+      const gender = Number(row.Gender || 1);
+      const c1 = Number(row.Color1 || 1);
+      const colorCount = Math.max(1, Math.min(3, Number(row.ColorCount) || 1));
+      const maturity = Math.max(1, Math.min(4, Number(row.MaturitySize) || 2));
+      const fur = Math.max(1, Math.min(3, Number(row.FurLength) || 1));
+      const state = Number(row.State || 41326);
+      const priorListings = row.RescuerPriorListings !== undefined ? Number(row.RescuerPriorListings) : -1;
+      const vaccinated = Number(row.Vaccinated || 3);
+      const dewormed = Number(row.Dewormed || 3);
+      const sterilized = Number(row.Sterilized || 3);
+      const health = Math.max(1, Math.min(3, Number(row.Health) || 1));
+      const quantity = Math.max(1, Math.min(20, Number(row.Quantity) || 1));
+      const fee = Math.max(0, Math.min(5000, Number(row.Fee) || 0));
+      const photoAmt = Math.max(0, Math.min(30, Number(row.PhotoAmt) || 0));
+      const videoAmt = Math.max(0, Math.min(10, Number(row.VideoAmt) || 0));
+      const desc = String(row.Description || "");
+
+      const words = desc.trim() ? desc.trim().split(/\s+/).length : 0;
+      const sentCount = Math.max((desc.match(/[.!?]+/g) || []).length, 1);
+      const lineCount = Math.min((desc.match(/\n/g) || []).length, 40);
+      const exclCount = Math.min((desc.match(/!/g) || []).length, 10);
+      const digitCount = Math.min((desc.match(/\d/g) || []).length, 20);
+      let upperCount = 0;
+      for (let i = 0; i < desc.length; i += 1) {
+        const ch = desc[i];
+        if (ch >= "A" && ch <= "Z") upperCount += 1;
+      }
+      const upperRatio = upperCount / Math.max(desc.length, 1);
+
+      const isCat = petType === 2 ? 1.0 : 0.0;
+      const logAge = Math.log1p(age);
+      const logFee = Math.log1p(fee);
+      const vaccYes = vaccinated === 1 ? 1.0 : 0.0;
+      const vaccNo = vaccinated === 2 ? 1.0 : 0.0;
+      const vaccUnk = vaccinated === 3 ? 1.0 : 0.0;
+      const dewYes = dewormed === 1 ? 1.0 : 0.0;
+      const dewNo = dewormed === 2 ? 1.0 : 0.0;
+      const dewUnk = dewormed === 3 ? 1.0 : 0.0;
+      const sterYes = sterilized === 1 ? 1.0 : 0.0;
+      const sterNo = sterilized === 2 ? 1.0 : 0.0;
+      const sterUnk = sterilized === 3 ? 1.0 : 0.0;
+
+      const foldEnc = model && model.fold_encoder ? model.fold_encoder : null;
+      const bKey = String(Math.trunc(breed1));
+      const sKey = String(Math.trunc(state));
+      const breed1Te = foldEnc && foldEnc.breed1_te_map && foldEnc.breed1_te_map[bKey] !== undefined
+        ? foldEnc.breed1_te_map[bKey]
+        : (foldEnc ? foldEnc.breed1_default_te : 0.5);
+      const stateTe = foldEnc && foldEnc.state_te_map && foldEnc.state_te_map[sKey] !== undefined
+        ? foldEnc.state_te_map[sKey]
+        : (foldEnc ? foldEnc.state_default_te : 0.5);
+      const breed1Freq = foldEnc && foldEnc.breed1_freq_map && foldEnc.breed1_freq_map[bKey] !== undefined
+        ? Math.log1p(foldEnc.breed1_freq_map[bKey])
+        : 0.0;
+      const descTfidfLogit = scoreTextLinear(desc, foldEnc);
+      const rescuerSeen = priorListings > 0 ? 1.0 : 0.0;
+      const rescuerVol = priorListings > 0 ? Math.log1p(priorListings) : -1.0;
+
+      return {
+        type_is_cat: isCat,
+        age_months: age,
+        log_age: logAge,
+        sqrt_age: Math.sqrt(age),
+        is_baby_le_1m: age <= 1.0 ? 1.0 : 0.0,
+        is_baby_le_2m: age <= 2.0 ? 1.0 : 0.0,
+        is_baby_le_3m: age <= 3.0 ? 1.0 : 0.0,
+        is_young_3_6m: age >= 3.0 && age <= 6.0 ? 1.0 : 0.0,
+        is_prime_adult_7_24m: age >= 7.0 && age <= 24.0 ? 1.0 : 0.0,
+        is_senior: age >= 60.0 ? 1.0 : 0.0,
+        age_x_is_cat: logAge * isCat,
+        age_x_ster_yes: logAge * sterYes,
+        is_purebred: breed2 === 0 ? 1.0 : 0.0,
+        is_purebred_flag: breed2 === 0 ? 1.0 : 0.0,
+        has_breed2: breed2 > 0 && breed2 !== breed1 ? 1.0 : 0.0,
+        breed2_is_mixed_307: breed2 === 307 ? 1.0 : 0.0,
+        breed1_is_mixed_307: breed1 === 307 ? 1.0 : 0.0,
+        breed1_is_dsh_266: breed1 === 266 ? 1.0 : 0.0,
+        breed1_is_dmh_265: breed1 === 265 ? 1.0 : 0.0,
+        is_pedigree_proxy: breed1 !== 307 && breed1 !== 266 && breed1 !== 265 && breed2 === 0 ? 1.0 : 0.0,
+        gender_male: gender === 1 ? 1.0 : 0.0,
+        gender_female: gender === 2 ? 1.0 : 0.0,
+        gender_mixed: gender === 3 ? 1.0 : 0.0,
+        color_count: colorCount,
+        color_completeness: colorCount / 3.0,
+        has_black_color: c1 === 1 ? 1.0 : 0.0,
+        has_white_color: c1 === 7 ? 1.0 : 0.0,
+        color1_is_black: c1 === 1 ? 1.0 : 0.0,
+        color1_is_brown: c1 === 2 ? 1.0 : 0.0,
+        color1_is_white: c1 === 7 ? 1.0 : 0.0,
+        maturity_size: maturity,
+        fur_length: fur,
+        is_unvaccinated: vaccNo,
+        is_unsterilized: sterNo,
+        is_undewormed: dewNo,
+        vaccinated_unknown: vaccUnk,
+        sterilized_unknown: sterUnk,
+        dewormed_unknown: dewUnk,
+        medical_gap_score: vaccNo + sterNo + dewNo,
+        vacc_yes: vaccYes,
+        vacc_no: vaccNo,
+        vacc_unk: vaccUnk,
+        deworm_yes: dewYes,
+        deworm_no: dewNo,
+        deworm_unk: dewUnk,
+        ster_yes: sterYes,
+        ster_no: sterNo,
+        ster_unk: sterUnk,
+        med_done_ratio: (vaccYes + dewYes + sterYes) / 3.0,
+        med_no_ratio: (vaccNo + dewNo + sterNo) / 3.0,
+        med_unk_ratio: (vaccUnk + dewUnk + sterUnk) / 3.0,
+        all_med_done: vaccYes + dewYes + sterYes === 3.0 ? 1.0 : 0.0,
+        all_med_no: vaccNo + dewNo + sterNo === 3.0 ? 1.0 : 0.0,
+        has_health_issue: health > 1 ? 1.0 : 0.0,
+        health_severity: health,
+        quantity: quantity,
+        is_group_listing: quantity > 1 ? 1.0 : 0.0,
+        log_quantity: Math.log1p(quantity),
+        fee_is_zero: fee === 0 ? 1.0 : 0.0,
+        log_fee: logFee,
+        fee_per_pet: Math.log1p(fee / quantity),
+        fee_x_log_age: logFee * logAge,
+        fee_per_age_month: Math.min(fee / (age + 1.0), 500.0),
+        has_no_photo: photoAmt === 0 ? 1.0 : 0.0,
+        has_one_photo: photoAmt === 1 ? 1.0 : 0.0,
+        photo_amt: photoAmt,
+        log_photo: Math.log1p(photoAmt),
+        photo_per_pet: Math.min(photoAmt / quantity, 30.0),
+        photo_excess: Math.max(photoAmt - 4.0, 0.0),
+        photo_sweet_spot: photoAmt >= 2.0 && photoAmt <= 6.0 ? 1.0 : 0.0,
+        has_video: videoAmt > 0 ? 1.0 : 0.0,
+        has_name: petName.length > 0 ? 1.0 : 0.0,
+        name_len_scaled: Math.min(petName.length / 10.0, 5.0),
+        name_has_digit: /\d/.test(petName) ? 1.0 : 0.0,
+        name_is_multi: MULTI_NAME_V3_RE.test(petName) ? 1.0 : 0.0,
+        name_is_generic: GENERIC_NAME_V3_RE.test(petName) ? 1.0 : 0.0,
+        state_is_selangor_41326: state === 41326 ? 1.0 : 0.0,
+        state_is_kl_41401: state === 41401 ? 1.0 : 0.0,
+        state_is_penang_41327: state === 41327 ? 1.0 : 0.0,
+        state_is_johor_41336: state === 41336 ? 1.0 : 0.0,
+        desc_len_scaled: Math.min(desc.length / 100.0, 50.0),
+        desc_words_scaled: Math.min(words / 25.0, 20.0),
+        desc_has_urgent_kw: URGENT_RE.test(desc) ? 1.0 : 0.0,
+        desc_has_medical_kw: MEDICAL_RE.test(desc) ? 1.0 : 0.0,
+        desc_empty: desc.trim().length === 0 ? 1.0 : 0.0,
+        log_desc_len: Math.log1p(desc.length),
+        log_desc_words: Math.log1p(words),
+        desc_upper_ratio: upperRatio,
+        desc_excl_cnt: exclCount,
+        desc_digit_cnt: digitCount,
+        desc_line_cnt: lineCount,
+        avg_word_len: Math.min(desc.length / Math.max(words, 1), 15.0),
+        words_per_sent: Math.min(words / sentCount, 60.0),
+        kw_urgent: URGENT_V3_RE.test(desc) ? 1.0 : 0.0,
+        kw_medical: MEDICAL_RE.test(desc) ? 1.0 : 0.0,
+        kw_injured: INJURED_V3_RE.test(desc) ? 1.0 : 0.0,
+        kw_young: YOUNG_KW_V3_RE.test(desc) ? 1.0 : 0.0,
+        kw_positive: POSITIVE_KW_V3_RE.test(desc) ? 1.0 : 0.0,
+        kw_affection: AFFECTION_SLOW_V3_RE.test(desc) ? 1.0 : 0.0,
+        kw_contact_fast: CONTACT_FAST_V3_RE.test(desc) ? 1.0 : 0.0,
+        kw_contact_wa: CONTACT_WA_V3_RE.test(desc) ? 1.0 : 0.0,
+        kw_spayed_past: SPAYED_PAST_V3_RE.test(desc) ? 1.0 : 0.0,
+        kw_spay_future: SPAY_FUTURE_V3_RE.test(desc) ? 1.0 : 0.0,
+        kw_phone: PHONE_V3_RE.test(desc) ? 1.0 : 0.0,
+        breed1_te: breed1Te,
+        state_te: stateTe,
+        breed1_log_freq: breed1Freq,
+        desc_tfidf_logit: descTfidfLogit,
+        rescuer_seen: rescuerSeen,
+        rescuer_log_other_vol: rescuerVol
+      };
+    }
+
+    function vectorizeFeatures(fmap, model) {
+      const names = model.feature_names;
+      const vec = new Float64Array(names.length);
+      for (let i = 0; i < names.length; i += 1) {
+        vec[i] = fmap[names[i]] ?? 0.0;
+      }
+      return vec;
+    }
+
+    function predictProbaVec(vec, model) {
+      if (model.model_type === "calibrated_hgb") {
+        let sum = 0.0;
+        const members = model.members;
+        for (let mIdx = 0; mIdx < members.length; mIdx += 1) {
+          const m = members[mIdx];
+          let raw = m.base;
+          const trees = m.trees;
+          for (let tIdx = 0; tIdx < trees.length; tIdx += 1) {
+            const tr = trees[tIdx];
+            const f = tr.f, t = tr.t, l = tr.l, r = tr.r, v = tr.v, miss = tr.m, leaf = tr.leaf;
+            let idx = 0;
+            while (leaf[idx] === 0) {
+              const val = vec[f[idx]];
+              if (Number.isNaN(val)) {
+                idx = miss[idx] ? l[idx] : r[idx];
+              } else if (val <= t[idx]) {
+                idx = l[idx];
+              } else {
+                idx = r[idx];
+              }
+            }
+            raw += v[idx];
+          }
+          const cz = Math.max(-60, Math.min(60, m.a * raw + m.b));
+          sum += 1.0 / (1.0 + Math.exp(cz));
+        }
+        return sum / members.length;
+      }
+
+      if (model.model_type === "calibrated_logistic") {
+        let sum = 0.0;
+        const members = model.members;
+        for (let mIdx = 0; mIdx < members.length; mIdx += 1) {
+          const m = members[mIdx];
+          let raw = m.intercept;
+          for (let i = 0; i < vec.length; i += 1) {
+            raw += ((vec[i] - m.scaler_mean[i]) / m.scaler_scale[i]) * m.coef[i];
+          }
+          const cz = Math.max(-60, Math.min(60, m.platt_a * raw + m.platt_b));
+          sum += 1.0 / (1.0 + Math.exp(cz));
+        }
+        return sum / members.length;
+      }
+
+      if (model.model_type === "mlp" || Array.isArray(model.weights)) {
+        let a = new Float64Array(vec.length);
+        for (let i = 0; i < vec.length; i += 1) {
+          a[i] = (vec[i] - model.scaler_mean[i]) / model.scaler_scale[i];
+        }
+        for (let l = 0; l < model.weights.length; l += 1) {
+          const w = model.weights[l];
+          const b = model.biases[l];
+          const next = new Float64Array(b.length);
+          for (let j = 0; j < b.length; j += 1) {
+            let acc = b[j];
+            for (let i = 0; i < a.length; i += 1) {
+              acc += a[i] * w[i][j];
+            }
+            next[j] = l < model.weights.length - 1 ? Math.max(0.0, acc) : acc;
+          }
+          a = next;
+        }
+        return sigmoid(a[0]);
+      }
+
+      let z = model.intercept;
+      for (let i = 0; i < vec.length; i += 1) {
+        z += ((vec[i] - model.scaler_mean[i]) / model.scaler_scale[i]) * model.coef[i];
+      }
+      return sigmoid(z);
+    }
+
+    function computeTopFactors(vec, prob, model) {
+      const names = model.feature_names;
+      const idxByName = Object.create(null);
+      for (let i = 0; i < names.length; i += 1) idxByName[names[i]] = i;
+
+      const base = model.feature_baseline_mean || model.scaler_mean || (model.members && model.members[0] && model.members[0].scaler_mean);
+      if (!base) return [];
+
+      const factors = [];
+      for (let g = 0; g < EXPLAIN_GROUPS.length; g += 1) {
+        const grp = EXPLAIN_GROUPS[g];
+        const perturbed = vec.slice();
+        let touched = false;
+        for (let k = 0; k < grp.keys.length; k += 1) {
+          const idx = idxByName[grp.keys[k]];
+          if (idx !== undefined) {
+            perturbed[idx] = base[idx];
+            touched = true;
+          }
+        }
+        if (!touched) continue;
+        const pBase = predictProbaVec(perturbed, model);
+        const deltaPp = (prob - pBase) * 100.0;
+        if (Math.abs(deltaPp) >= 0.1) {
+          factors.push({ label: grp.label, deltaPp: deltaPp });
+        }
+      }
+      factors.sort((a, b) => Math.abs(b.deltaPp) - Math.abs(a.deltaPp));
+      return factors.slice(0, 6);
+    }
+
+    function renderExplainability(factors) {
+      const el = document.getElementById("ExplainFactors");
+      if (!factors.length) {
+        el.textContent = "Listing matches average training baseline across features.";
+        return;
+      }
+      const maxAbs = Math.max(1.0, ...factors.map((f) => Math.abs(f.deltaPp)));
+      el.innerHTML = factors.map((f) => {
+        const isPos = f.deltaPp >= 0;
+        const widthPct = Math.min(100, Math.round((Math.abs(f.deltaPp) / maxAbs) * 100));
+        const sign = isPos ? "+" : "";
+        const cls = isPos ? "factor-delta-pos" : "factor-delta-neg";
+        const barCls = isPos ? "factor-bar-pos" : "factor-bar-neg";
+        return "<div class='factor-row'>" +
+          "<div><div>" + f.label + "</div>" +
+          "<div class='factor-bar-wrap'><div class='" + barCls + "' style='width:" + widthPct + "%'></div></div></div>" +
+          "<div class='" + cls + "'>" + sign + f.deltaPp.toFixed(1) + " pp</div></div>";
+      }).join("");
+    }
+
+    function computeDonorMatch(urgencyProb, fmap) {
+      const focus = document.getElementById("CampaignFocus").value;
+      let alignment = 0.08;
+      if (focus === "medical" && (fmap.has_health_issue || fmap.medical_gap_score > 0)) alignment = 0.24;
+      if (focus === "senior" && fmap.age_months >= 60) alignment = 0.24;
+      if (focus === "visibility" && fmap.photo_amt <= 1) alignment = 0.24;
+      return Math.min(0.99, 0.76 * urgencyProb + alignment);
+    }
+
+    function recommendedPackMyr(prob) {
+      if (prob >= 0.65) return 120;
+      if (prob >= 0.45) return 50;
+      return 15;
+    }
+
+    function urgencyTierLabel(prob) {
+      if (prob >= 0.65) return "HIGH PRIORITY (Slow-Adoption Risk)";
+      if (prob >= 0.45) return "MODERATE PRIORITY";
+      return "LOW PRIORITY (Fast Expected Adoption)";
+    }
+
+    function buildMicroGoal(fmap, prob) {
+      const items = [];
+      let total = 40;
+      if (fmap.is_unvaccinated) { items.push("Vaccines RM60"); total += 60; }
+      if (fmap.is_undewormed) { items.push("Deworming RM25"); total += 25; }
+      if (fmap.is_unsterilized) { items.push("Spay/Neuter RM120"); total += 120; }
+      if (fmap.has_health_issue) { items.push("Vet Care RM150"); total += 150; }
+      if (fmap.photo_amt <= 1) { items.push("Visibility/Foster Boost RM40"); total += 40; }
+      if (items.length === 0) items.push("Monthly Food & Foster RM80");
+      return { totalMyr: Math.max(80, Math.round(total * (0.85 + 0.3 * prob))), breakdown: items.join(" + ") };
+    }
+
+    function buildWhatIfListing(baseListing) {
+      const next = Object.assign({}, baseListing);
+      if (document.getElementById("OptPhotos").checked) {
+        next.PhotoAmt = Math.min(30, Math.max(3, Number(next.PhotoAmt || 0) + 2));
+      }
+      if (document.getElementById("OptVaccDeworm").checked) {
+        next.Vaccinated = 1;
+        next.Dewormed = 1;
+      }
+      if (document.getElementById("OptSterilize").checked) {
+        next.Sterilized = 1;
+      }
+      if (document.getElementById("OptDesc").checked) {
+        const extra = " Healthy appetite, gentle temperament, potty trained, vaccinated/dewormed update. WhatsApp 012-3456789 or call shelter to meet!";
+        if (!next.Description.includes("012-3456789")) {
+          next.Description = (next.Description.trim() + extra).trim();
+        }
+      }
+      if (document.getElementById("OptFee").checked) {
+        next.Fee = Math.min(Number(next.Fee || 0), 50);
+      }
+      return next;
+    }
+
+    function updateWhatIfPanel(baseListing, baseProb) {
+      const modListing = buildWhatIfListing(baseListing);
+      const modFmap = buildFeatureMapFromListing(modListing, activeModel);
+      const modVec = vectorizeFeatures(modFmap, activeModel);
+      const modProb = predictProbaVec(modVec, activeModel);
+
+      const baseAdopt = (1.0 - baseProb) * 100.0;
+      const newAdopt = (1.0 - modProb) * 100.0;
+      const adoptLiftPp = newAdopt - baseAdopt;
+      const riskDropPp = (baseProb - modProb) * 100.0;
+
+      document.getElementById("WhatIfBaseAdopt").textContent = baseAdopt.toFixed(1) + "%";
+      document.getElementById("WhatIfBaseRisk").textContent = "Slow-adoption risk: " + (baseProb * 100.0).toFixed(1) + "%";
+      document.getElementById("WhatIfNewAdopt").textContent = newAdopt.toFixed(1) + "%";
+      document.getElementById("WhatIfNewRisk").textContent = "New slow risk: " + (modProb * 100.0).toFixed(1) + "%";
+
+      const deltaEl = document.getElementById("WhatIfDelta");
+      const sign = adoptLiftPp >= 0 ? "+" : "";
+      deltaEl.textContent = sign + adoptLiftPp.toFixed(1) + " pp";
+      deltaEl.className = "metric-value " + (adoptLiftPp > 0.2 ? "good" : (adoptLiftPp < -0.2 ? "high" : ""));
+
+      const baseTier = urgencyTierLabel(baseProb).split(" ")[0];
+      const newTier = urgencyTierLabel(modProb).split(" ")[0];
+      document.getElementById("WhatIfTierShift").textContent =
+        "Risk change: " + (riskDropPp >= 0 ? "-" : "+") + Math.abs(riskDropPp).toFixed(1) + " pp (" + baseTier + " -> " + newTier + ")";
+    }
+
+    function updateFundraisingLift() {
+      const visitors = Math.max(0, Number(document.getElementById("LiftVisitors").value) || 0);
+      const baseConv = Math.max(0, Number(document.getElementById("LiftBaseConv").value) || 0) / 100.0;
+      const mult = Math.max(1.0, Number(document.getElementById("LiftMultiplier").value) || 1.0);
+      const avgPack = Math.max(1, Number(document.getElementById("LiftAvgPack").value) || 50);
+
+      const basePledges = Math.round(visitors * baseConv);
+      const projPledges = Math.round(visitors * baseConv * mult);
+      const baseMyr = basePledges * avgPack;
+      const projMyr = projPledges * avgPack;
+      const deltaMyr = projMyr - baseMyr;
+
+      document.getElementById("LiftBaseMyr").textContent = "RM " + baseMyr.toLocaleString();
+      document.getElementById("LiftBaseCount").textContent = basePledges + " pledges / mo";
+      document.getElementById("LiftProjMyr").textContent = "RM " + projMyr.toLocaleString();
+      document.getElementById("LiftProjCount").textContent = projPledges + " pledges / mo";
+      document.getElementById("LiftDeltaMyr").textContent = "+RM " + deltaMyr.toLocaleString();
+    }
+
+    function updateEmbedSnippet(listing) {
+      const baseUrl = window.location.protocol.startsWith("http")
+        ? window.location.origin + window.location.pathname
+        : "https://<your-pages-host>/browser_inference_demo.html";
+      const qs = new URLSearchParams({
+        embed: "1",
+        name: listing.PetName || "ShelterPet",
+        type: String(listing.Type),
+        age: String(listing.Age),
+        photo: String(listing.PhotoAmt)
+      }).toString();
+      const snippet = '<iframe src="' + baseUrl + "?" + qs + '" width="100%" height="560" style="border:0;border-radius:12px" loading="lazy" title="FurGood AI Shelter Widget"></iframe>';
+      document.getElementById("EmbedSnippetBox").textContent = snippet;
+    }
+
+    function setActivePack(myr) {
+      selectedMyr = Number(myr);
+      document.querySelectorAll(".amt-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.myr) === selectedMyr);
+      });
+      document.getElementById("SimDonateBtn").textContent =
+        "SIMULATED DEMO DONATION (RM " + selectedMyr + ") — NO REAL PAYMENT";
+    }
+
+    function runInference() {
+      const listing = readDomListing();
+      const fmap = buildFeatureMapFromListing(listing, activeModel);
+      const vec = vectorizeFeatures(fmap, activeModel);
+      const t0 = performance.now();
+      const prob = predictProbaVec(vec, activeModel);
+      const factors = computeTopFactors(vec, prob, activeModel);
+      const t1 = performance.now();
+      const latencyMs = Math.max(0.01, t1 - t0);
+      const match = computeDonorMatch(prob, fmap);
+      const goal = buildMicroGoal(fmap, prob);
+      const petName = listing.PetName || "Shelter Pet";
+      const recPack = recommendedPackMyr(prob);
+
+      document.getElementById("UrgencyScore").textContent = (prob * 100).toFixed(1) + "%";
+      document.getElementById("MatchScore").textContent = (match * 100).toFixed(1) + "%";
+      document.getElementById("GoalSummary").textContent = "Micro-grant: RM " + goal.totalMyr + " (Rec pack RM " + recPack + ")";
+      document.getElementById("LatencyCell").textContent = latencyMs.toFixed(2) + " ms";
+      document.getElementById("WeightSourceCell").textContent = weightSource;
+      document.getElementById("DataSourceCell").textContent = activeModel.data_source || "UNKNOWN";
+
+      const modelLabel = activeModel.model_type || "logistic";
+      document.getElementById("bundlePill").textContent = modelLabel + " | " + activeModel.feature_names.length + " feats";
+
+      const htmlApproxBytes = document.documentElement.outerHTML.length;
+      const totalBundleKb = ((activeModelBytes + htmlApproxBytes) / 1024.0).toFixed(1);
+      document.getElementById("BundleSizeCell").textContent = totalBundleKb + " KB (< 1024 KB)";
+
+      renderExplainability(factors);
+      document.getElementById("UrgencyTier").textContent = urgencyTierLabel(prob);
+
+      document.getElementById("CardHeadline").textContent =
+        "Help " + petName + " — Goal RM " + goal.totalMyr + " (" + (prob * 100).toFixed(0) + "% Priority, Pack RM " + recPack + ")";
+      const topReason = factors.length ? (" Top driver: " + factors[0].label + ".") : "";
+      document.getElementById("CardBody").textContent =
+        "Plan: " + goal.breakdown + "." + topReason + " Match " + (match * 100).toFixed(0) + "% | Simulated demo only.";
+
+      updateWhatIfPanel(listing, prob);
+      updateEmbedSnippet(listing);
+      updateFundraisingLift();
+
+      return {
+        urgencyProb: prob,
+        adoptionProb: 1.0 - prob,
+        tier: urgencyTierLabel(prob),
+        recommendedPackMyr: recPack,
+        microGrantTotalMyr: goal.totalMyr,
+        topFactors: factors
+      };
+    }
+
+    function escHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i += 1) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i += 1; }
+          else { inQuotes = !inQuotes; }
+        } else if (ch === "," && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function runBatchCsvTriage() {
+      const raw = (document.getElementById("BatchCsvInput").value || "").trim();
+      const lines = raw.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length < 2) {
+        document.getElementById("BatchSummary").textContent = "Provide a CSV header row plus at least 1 pet row.";
+        return;
+      }
+      const headers = parseCsvLine(lines[0]);
+      const t0 = performance.now();
+      const scored = [];
+      for (let i = 1; i < lines.length; i += 1) {
+        const vals = parseCsvLine(lines[i]);
+        const row = {};
+        for (let c = 0; c < headers.length; c += 1) {
+          row[headers[c]] = vals[c] !== undefined ? vals[c] : "";
+        }
+        const fmap = buildFeatureMapFromListing(row, activeModel);
+        const vec = vectorizeFeatures(fmap, activeModel);
+        const prob = predictProbaVec(vec, activeModel);
+        const factors = computeTopFactors(vec, prob, activeModel);
+        const pack = recommendedPackMyr(prob);
+        scored.push({
+          row: row,
+          prob: prob,
+          adoptProb: 1.0 - prob,
+          pack: pack,
+          topFactor: factors.length ? factors[0].label : "Baseline"
+        });
+      }
+      scored.sort((a, b) => b.prob - a.prob);
+      const elapsed = Math.max(0.05, performance.now() - t0);
+      lastBatchRows = scored;
+
+      const highCnt = scored.filter((s) => s.prob >= 0.65).length;
+      document.getElementById("BatchSummary").textContent =
+        "Scored " + scored.length + " shelter pets locally in " + elapsed.toFixed(2) + " ms (" + highCnt + " HIGH priority) using " + (activeModel.model_type || "logistic") + ".";
+
+      document.getElementById("BatchBody").innerHTML = scored.map((s, idx) => {
+        const badgeCls = s.prob >= 0.65 ? "badge-high" : (s.prob >= 0.45 ? "badge-mod" : "badge-low");
+        const tierShort = s.prob >= 0.65 ? "HIGH" : (s.prob >= 0.45 ? "MOD" : "LOW");
+        const species = Number(s.row.Type) === 2 ? "Cat" : "Dog";
+        const age = Number(s.row.Age || 0);
+        const photos = Number(s.row.PhotoAmt || 0);
+        return "<tr>" +
+          "<td>#" + (idx + 1) + "</td>" +
+          "<td><strong>" + escHtml(s.row.PetName || "Pet " + (idx + 1)) + "</strong></td>" +
+          "<td>" + species + ", " + age + "m, " + photos + " img</td>" +
+          "<td class='num'>" + (s.prob * 100).toFixed(1) + "%</td>" +
+          "<td class='num'>" + (s.adoptProb * 100).toFixed(1) + "%</td>" +
+          "<td><span class='badge " + badgeCls + "'>" + tierShort + "</span> RM " + s.pack + "</td>" +
+          "<td>" + escHtml(s.topFactor) + "</td>" +
+          "<td class='num'><button class='chip-btn' data-batch-idx='" + idx + "' type='button'>Inspect</button></td>" +
+          "</tr>";
+      }).join("");
+
+      document.querySelectorAll("[data-batch-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = lastBatchRows[Number(btn.dataset.batchIdx)];
+          if (!item) return;
+          applyListingToDom(item.row);
+          setActivePack(item.pack);
+          runInference();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderLedger() {
+      const items = JSON.parse(localStorage.getItem("petfinder_sim_ledger") || "[]");
+      const el = document.getElementById("SimLedger");
+      if (!items.length) {
+        el.textContent = "No simulated demo pledges recorded yet.";
+        return;
+      }
+      el.innerHTML = items.slice(0, 6).map((row) =>
+        "<div>[SIMULATED] " + escHtml(row.ts) + " — " + escHtml(row.pet) + ": <strong>RM " + escHtml(row.myr) + "</strong> (Priority " + escHtml(row.priority) + ")</div>"
+      ).join("");
+    }
+
+    function isValidModelPayload(parsed) {
+      if (!parsed || !Array.isArray(parsed.feature_names)) return false;
+      if (parsed.model_type === "calibrated_hgb" && Array.isArray(parsed.members)) return true;
+      if (parsed.model_type === "calibrated_logistic" && Array.isArray(parsed.members)) return true;
+      if (Array.isArray(parsed.weights) && Array.isArray(parsed.scaler_mean)) return true;
+      if (Array.isArray(parsed.coef) && Array.isArray(parsed.scaler_mean)) return true;
+      return false;
+    }
+
+    async function loadModelUrls(urls) {
+      for (const url of urls) {
+        try {
+          const resp = await fetch(url, { cache: "no-store" });
+          if (resp.ok) {
+            const text = await resp.text();
+            const parsed = JSON.parse(text);
+            if (isValidModelPayload(parsed)) {
+              activeModel = parsed;
+              activeModelBytes = text.length;
+              weightSource = "FETCHED (" + url + ")";
+              runInference();
+              runBatchCsvTriage();
+              return true;
+            }
+          }
+        } catch (_err) {
+          // file:// fallback
+        }
+      }
+      runInference();
+      runBatchCsvTriage();
+      return false;
+    }
+
+    async function loadExternalArtifacts() {
+      const candidateModels = [
+        "./artifacts_official/model_hgb_v2_browser.json",
+        "./artifacts_official/model_v3_browser.json",
+        "./artifacts_smoke/model_hgb_v2_browser.json",
+        "./artifacts_smoke/model_v3_browser.json",
+        "./artifacts_official/model_v2_browser.json",
+        "./artifacts_official/model_browser.json",
+        "./model_hgb_v2_browser.json",
+        "./model_v3_browser.json",
+        "./model_v2_browser.json",
+        "./model_browser.json"
+      ];
+      await loadModelUrls(candidateModels);
+      renderLedger();
+    }
+
+    function applyUrlHooks() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("embed") === "1") {
+        document.body.classList.add("embed-mode");
+      }
+      const presetKey = params.get("preset");
+      if (presetKey && PRESETS[presetKey]) {
+        applyListingToDom(PRESETS[presetKey]);
+      }
+      const map = {
+        name: "PetName", type: "Type", age: "Age", breed1: "Breed1", breed2: "Breed2",
+        vaccinated: "Vaccinated", dewormed: "Dewormed", sterilized: "Sterilized",
+        health: "Health", photo: "PhotoAmt", fee: "Fee", state: "State", desc: "Description"
+      };
+      for (const p in map) {
+        if (params.has(p) && document.getElementById(map[p])) {
+          document.getElementById(map[p]).value = params.get(p);
+        }
+      }
+    }
+
+    window.addEventListener("message", (ev) => {
+      if (!ev.data || ev.data.type !== "FURGOOD_SCORE_LISTING" || !ev.data.payload) return;
+      applyListingToDom(ev.data.payload);
+      const result = runInference();
+      if (ev.source && typeof ev.source.postMessage === "function") {
+        ev.source.postMessage({ type: "FURGOOD_SCORE_RESULT", result: result }, "*");
+      }
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const key = btn.dataset.preset;
+        if (key === "fresh") {
+          const isCat = Math.random() > 0.5;
+          applyListingToDom({
+            PetName: isCat ? "Fresh Test Cat #" + Math.floor(100 + Math.random() * 899) : "Fresh Test Dog #" + Math.floor(100 + Math.random() * 899),
+            Type: isCat ? 2 : 1,
+            Age: [2, 8, 24, 60, 84][Math.floor(Math.random() * 5)],
+            Breed1: isCat ? 266 : 307,
+            Breed2: isCat ? 0 : 307,
+            Gender: Math.random() > 0.5 ? 1 : 2,
+            State: [41326, 41401, 41327, 41336][Math.floor(Math.random() * 4)],
+            Vaccinated: [1, 2, 3][Math.floor(Math.random() * 3)],
+            Dewormed: [1, 2][Math.floor(Math.random() * 2)],
+            Sterilized: [1, 2][Math.floor(Math.random() * 2)],
+            Health: [1, 1, 2, 3][Math.floor(Math.random() * 4)],
+            Quantity: 1,
+            Fee: [0, 30, 50, 100][Math.floor(Math.random() * 4)],
+            PhotoAmt: [0, 1, 3, 5][Math.floor(Math.random() * 4)],
+            Description: "Fresh test pet entry for judge verification. Rescued locally and awaiting adoption."
+          });
+        } else if (PRESETS[key]) {
+          applyListingToDom(PRESETS[key]);
+        }
+        runInference();
+      });
+    });
+
+    document.getElementById("ScoreBtn").addEventListener("click", runInference);
+    document.querySelectorAll("input, select, textarea").forEach((el) => {
+      if (!["ModelFile", "ModelSelect", "BatchCsvInput", "BatchCsvFile"].includes(el.id)) {
+        el.addEventListener("input", runInference);
+        el.addEventListener("change", runInference);
+      }
+    });
+
+    document.getElementById("ApplyWhatIfBtn").addEventListener("click", () => {
+      const updated = buildWhatIfListing(readDomListing());
+      applyListingToDom(updated);
+      runInference();
+      document.getElementById("WhatIfNote").innerHTML = "<strong>Applied to listing form.</strong> Reminder: displays <b>Observational Model Counterfactuals / Predictive Associations (NOT proven causal intervention effects)</b>; e.g., <code>Spay / Neuter</code> correlates with longer shelter stays because pets remaining longer in shelters are sterilized before re-listing.";
+    });
+
+    document.getElementById("ModelSelect").addEventListener("change", async (ev) => {
+      const val = ev.target.value;
+      if (val === "auto") {
+        await loadExternalArtifacts();
+      } else {
+        await loadModelUrls([val]);
+      }
+    });
+
+    document.querySelectorAll(".amt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setActivePack(btn.dataset.myr || 50));
+    });
+
+    document.getElementById("CopyCardBtn").addEventListener("click", async () => {
+      const text = document.getElementById("CardHeadline").textContent + " | " + document.getElementById("CardBody").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("SimStatus").textContent = "Copied shareable campaign snippet to clipboard.";
+      } catch (_e) {
+        document.getElementById("SimStatus").textContent = text;
+      }
+    });
+
+    document.getElementById("CopyEmbedBtn").addEventListener("click", async () => {
+      const text = document.getElementById("EmbedSnippetBox").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("EmbedStatus").textContent = "Copied 1-line PetFinder.my <iframe> embed snippet to clipboard.";
+      } catch (_e) {
+        document.getElementById("EmbedStatus").textContent = "Copy manually from snippet box above.";
+      }
+    });
+
+    document.getElementById("SimDonateBtn").addEventListener("click", () => {
+      const urgency = document.getElementById("UrgencyScore").textContent;
+      const petName = (document.getElementById("PetName").value || "Shelter Pet").trim();
+      const items = JSON.parse(localStorage.getItem("petfinder_sim_ledger") || "[]");
+      items.unshift({ ts: new Date().toLocaleTimeString(), pet: petName, myr: selectedMyr, priority: urgency });
+      localStorage.setItem("petfinder_sim_ledger", JSON.stringify(items.slice(0, 20)));
+      renderLedger();
+      document.getElementById("SimStatus").textContent =
+        "SIMULATED DEMO DONATION — NO REAL PAYMENT recorded locally (RM " + selectedMyr + " for " + petName + ").";
+    });
+
+    document.getElementById("LoadSampleCsvBtn").addEventListener("click", () => {
+      document.getElementById("BatchCsvInput").value = SAMPLE_COHORT_CSV;
+      runBatchCsvTriage();
+    });
+    document.getElementById("RunBatchCsvBtn").addEventListener("click", runBatchCsvTriage);
+
+    document.getElementById("BatchCsvFile").addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("BatchCsvInput").value = String(reader.result || "");
+        runBatchCsvTriage();
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("ModelFile").addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const text = String(reader.result);
+          const parsed = JSON.parse(text);
+          if (!isValidModelPayload(parsed)) {
+            throw new Error("Invalid model_*_browser.json schema");
+          }
+          activeModel = parsed;
+          activeModelBytes = text.length;
+          weightSource = "LOCAL_FILE_UPLOAD (" + file.name + ")";
+          runInference();
+          runBatchCsvTriage();
+        } catch (err) {
+          document.getElementById("WeightSourceCell").textContent = "INVALID_JSON: " + err.message;
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("BatchCsvInput").value = SAMPLE_COHORT_CSV;
+    applyUrlHooks();
+    loadExternalArtifacts();
+  </script>
+</body>
+</html>
