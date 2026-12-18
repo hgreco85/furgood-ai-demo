@@ -20,7 +20,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 18px;
+      padding: 18px 18px 64px 18px;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -712,11 +712,11 @@
         </div>
         <div class="lim-item">
           <strong>$0.00 / 1,000 Users Static Free-Tier Proof</strong>
-          Static bundle (HTML + <code>model_hgb_v2_browser.json</code>) is strictly &lt; 1 MB. At 4 sessions/user/mo and 75% cache hit ratio (1,000 cold fetches/mo), monthly egress is <b>0.60406 GB/mo</b> (baseline) / <b>~0.634 GB/mo</b> (full dashboard) per 1,000 active users — well under Cloudflare Pages / GitHub Pages 100 GB/mo free tier with <b>0</b> server CPU calls.
+          Static bundle (HTML + <code>model_hgb_v2_browser.json</code>) is strictly &lt; 1 MB. At 4 sessions/user/mo and 75% cache hit ratio (1,000 cold fetches/mo), monthly egress is <b>0.60406 GB/mo</b> (baseline) / <b>~0.635 GB/mo</b> (full dashboard) per 1,000 active users — well under Cloudflare Pages / GitHub Pages 100 GB/mo free tier with <b>0</b> server CPU calls.
         </div>
         <div class="lim-item">
           <strong>Honest Limitation: Pawpularity Metadata-Only R&sup2; = -0.0003 &amp; Compact Visual Study</strong>
-          On 9,912 official Pawpularity records, binary photo-metadata flags yield Ridge CV R&sup2; = <b>-0.000305</b> (RMSE 20.5941). Adding 41 browser-canvas descriptors + 12 in-fold PCA components (`24.4 KB` JSON) lifts Ridge CV to RMSE <b>20.5470</b> (R&sup2; <b>0.004262</b>) — proving lightweight pixels alone cannot match 100+ MB CNN/ViT backbones. FurGood AI therefore keeps photo coaching deterministic and transparent.
+          On 9,912 official Pawpularity records, binary photo-metadata flags yield Ridge CV R&sup2; = <b>-0.000305</b> (RMSE 20.5941). Adding 41 browser-canvas descriptors + 12 in-fold PCA components (<code>24.4 KB</code> JSON) lifts Ridge CV to RMSE <b>20.5470</b> (R&sup2; <b>0.004262</b>) — proving lightweight pixels alone cannot match 100+ MB CNN/ViT backbones. FurGood AI therefore keeps photo coaching deterministic and transparent.
         </div>
         <div class="lim-item">
           <strong>Honest Limitation: Non-Causal What-Ifs, Rescuer Gap &amp; Simulated Checkout</strong>
@@ -1356,8 +1356,11 @@
       const modelLabel = activeModel.model_type || "logistic";
       document.getElementById("bundlePill").textContent = modelLabel + " | " + activeModel.feature_names.length + " feats";
 
-      const htmlApproxBytes = document.documentElement.outerHTML.length;
-      const totalBundleKb = ((activeModelBytes + htmlApproxBytes) / 1024.0).toFixed(1);
+      const navEntry = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || null;
+      const htmlApproxBytes = (navEntry && navEntry.decodedBodySize > 0)
+        ? navEntry.decodedBodySize
+        : document.documentElement.outerHTML.length;
+      const totalBundleKb = ((activeModelBytes + htmlApproxBytes) / 1024.0).toFixed(2);
       document.getElementById("BundleSizeCell").textContent = totalBundleKb + " KB (< 1024 KB)";
 
       renderExplainability(factors);
